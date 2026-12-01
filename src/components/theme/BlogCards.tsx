@@ -1,4 +1,5 @@
 import { excerptOf, THEME_URL, words } from './util'
+import { safeImg } from '@/lib/imageUrl'
 
 const monthYear = (d?: string) => (d ? new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '')
 const catOf = (p: any) => (Array.isArray(p.categories) ? p.categories.find((c: any) => typeof c === 'object') : null)
@@ -9,7 +10,7 @@ export function BlogCard({ p }: { p: any }) {
   return (
     <article className="blog-card">
       <div className="card-thumb-holder">
-        <a href={href}><img src={p.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} loading="lazy" /></a>
+        <a href={href}><img src={safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} loading="lazy" /></a>
       </div>
       <div className="card-content-area">
         <div className="card-meta-line">
@@ -34,7 +35,7 @@ export function LatestPosts({ posts, excerptWords = 10 }: { posts: any[]; excerp
         const href = `/${p.slug}/`
         return (
           <div className="hmblg-item" key={p.id}>
-            <div className="hmblg-post-img"><a href={href}><img src={p.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} /></a></div>
+            <div className="hmblg-post-img"><a href={href}><img src={safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} /></a></div>
             <div className="hmblgcnt">
               <div className="blog-meta">
                 <span className="gradient-text">{catOf(p)?.name ?? 'Blog'}</span>

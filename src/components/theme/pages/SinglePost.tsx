@@ -15,6 +15,7 @@ import { getPath, SITE_URL } from '@/lib/urls'
 import { FooterFormBand } from '../Footer'
 import { ArtCards, ArtCover, ArtHero } from './Article'
 import { Accordion, FormBlock, excerptOf, strip, THEME_URL, texturize } from '../util'
+import { safeImg } from '@/lib/imageUrl'
 
 let dateSettings: any = null
 const fmt = (d?: string) => formatDate(d, dateSettings)
@@ -135,7 +136,7 @@ export async function SinglePost({ doc, gc, collection = 'posts', part = 1 }: { 
           }
           aside={<div className="av-art-share"><Share url={url} title={doc.title} /></div>}
         />
-        <ArtCover src={doc.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`} alt={doc.featuredImageAlt || doc.title} />
+        <ArtCover src={safeImg(doc.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={doc.featuredImageAlt || doc.title} />
         <main id="page-content" className="av-art-main">
           <div className={`av-art-wrap av-art-grid ${headings.length > 0 ? 'av-art-grid-2' : 'av-art-grid-1'}`}>
             {headings.length > 0 && (
@@ -204,7 +205,7 @@ export async function SinglePost({ doc, gc, collection = 'posts', part = 1 }: { 
             </article>
           </div>
         </main>
-        <ArtCards title="Read More" items={(readMore as any[]).map((p: any) => ({ id: p.id, href: `/${p.slug}/`, img: p.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`, title: p.title, text: excerptOf(p, 18) }))} linkLabel="Read article" action={{ label: 'View More Blogs', href: '/blog/' }} />
+        <ArtCards title="Read More" items={(readMore as any[]).map((p: any) => ({ id: p.id, href: `/${p.slug}/`, img: safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`, title: p.title, text: excerptOf(p, 18) }))} linkLabel="Read article" action={{ label: 'View More Blogs', href: '/blog/' }} />
       </div>
       <FooterFormBand className="singleblg" title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
     </>
