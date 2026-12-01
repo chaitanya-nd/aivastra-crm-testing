@@ -15,7 +15,9 @@ async function dbState(req: NextRequest) {
   let blocked = true
   let maintenance: Maint = null
   try {
-    const r = await fetch(`${req.nextUrl.origin}/api/av/indexing`, { headers: { 'x-av-internal': SECRET }, cache: 'no-store' })
+    // Call the app directly over plain HTTP: behind a proxy req.nextUrl.origin can be e.g. https://0.0.0.0:3100,
+    // which fails (TLS to an HTTP port) and would fail closed, leaving the whole site noindexed.
+    const r = await fetch(`http://127.0.0.1:${process.env.PORT || 3100}/api/av/indexing`, { headers: { 'x-av-internal': SECRET }, cache: 'no-store' })
     if (r.ok) { const j = (await r.json()) as { blocked?: boolean; maintenance?: Maint }; blocked = Boolean(j.blocked ?? true); maintenance = j.maintenance ?? null }
   } catch { /* fail closed */ }
   dbCache = { at: Date.now(), blocked, maintenance }
