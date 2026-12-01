@@ -1590,3 +1590,68 @@ html body .av-mnav .av-btn { min-width: 140px; justify-content: center; padding-
   html body .steps-list { flex-direction: column; align-items: center; gap: 28px; flex-wrap: nowrap; }
   html body .steps-list .step-card, html body .home .steps-list .step-card { width: 100% !important; max-width: 360px; margin: 0 auto !important; left: auto !important; right: auto !important; transform: none; }
 }
+
+/* ---- Mobile menu: centre links, sub-links, demo link and sign-in ---- */
+html body .av-mnav { align-items: center; text-align: center; }
+html body .av-mnav nav { width: 100%; }
+html body .av-mnav nav > div > a { text-align: center; }
+html body .av-mnav-sub { justify-content: center; }
+html body .av-mnav .av-mnav-demo { align-self: center; text-align: center; }
+html body .av-mnav .av-btn { align-self: center; }
+
+/* ---- Showcase feature list: centred on tablet & phone ---- */
+@media (max-width: 1000px) {
+  html body .av-showcase-feats { justify-items: center; }
+  html body .av-showcase-feats li { flex-direction: column; align-items: center; justify-content: center; text-align: center; height: auto; gap: 10px; width: 100%; max-width: 420px; }
+  html body .av-showcase-feats li span, html body .av-showcase-feats li span * { text-align: center; }
+  html body .av-showcase-feats li span { width: auto !important; max-width: 100%; }
+  html body .av-showcase-feats li img { margin-inline: auto; }
+}
+@media (max-width: 1000px) {
+  html body .av-showcase-feats li::before { left: 50%; top: 0; transform: translateX(-50%); }
+}
+
+/* ---- Try-on use-case card stack: let it grow with its images on tablet & phone (was a fixed 700px box that the FAQ below overlapped) ---- */
+@media (max-width: 899px) {
+  html body .av-tryon-stack .av-stk, html body .av-tryon-stack .av-stk-stick { height: auto !important; min-height: 0; }
+  html body .av-tryon-stack .av-stk-stage { height: auto !important; min-height: 0; display: flex; flex-direction: column; gap: 22px; }
+  html body .av-tryon-stack .av-stk-card { position: relative !important; inset: auto !important; transform: none !important; opacity: 1 !important; }
+  html body .av-tryon-stack .av-stk-card .av-cc-card { width: 100%; align-items: stretch; }
+  html body .av-tryon-stack .av-stk-card .av-cc-card figure { width: 100%; aspect-ratio: 16 / 10; }
+  html body .av-tryon-stack .av-stk-card .av-cc-card figure img { width: 100%; height: 100%; object-fit: cover; }
+  html body .av-tryon-stack .av-stk-card .av-cc-card :is(h3, p) { text-align: center; }
+}
+
+/* ---- Footer: centre everything on tablet & phone ---- */
+@media (max-width: 1000px) {
+  html body .av-ftr-brand { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  html body .av-ftr-loc { justify-items: center; text-align: center; width: 100%; }
+  html body .av-ftr-loc > div { text-align: center; }
+  html body .av-ftr-loc p { margin-inline: auto; }
+  html body .av-ftr-loc .av-eyebrow { justify-content: center; }
+  html body .av-ftr-contact { justify-items: center; justify-content: center; }
+  html body .av-ftr-soc { justify-content: center; align-items: center; flex-wrap: wrap; }
+  html body .av-ftr-grid { text-align: center; justify-items: center; }
+  html body .av-ftr-grid > * { text-align: center; }
+  html body .av-ftr-grid :is(h4, h5, .av-eyebrow) { justify-content: center; }
+  html body .av-ftr-grid :is(ul, ol) { padding: 0; }
+}
+
+/* ---- About-catalogue blocks ("What is…", "Made for Every…"): centre heading and button on tablet & phone ---- */
+@media (max-width: 1000px) {
+  html body .about-catalogue-page-rgt :is(h2, h3) { text-align: center; }
+  html body .about-catalogue-page-rgt :is(.btnpadding, .innr-about-btn) { text-align: center; display: flex; justify-content: center; }
+  html body .about-catalogue-page-rgt :is(.btnpadding, .innr-about-btn) a { margin-inline: auto; }
+}
+
+/* ---- Shopify page "Biggest Reason…" block: centre copy on tablet & phone ---- */
+@media (max-width: 1000px) {
+  html body .virtual-blk-left { text-align: center; }
+  html body .virtual-blk-left :is(h2, h3, p, .in-shop-hdr) { text-align: center; margin-inline: auto; }
+  html body .virtual-blk-left :is(.btnpadding, .innr-about-btn, .hm-banner-btn) { display: flex; justify-content: center; }
+}
+@media (max-width: 1000px) {
+  html body :is(.in-stack-left, .guide-category-grid-lst-lft, .frm-lft) { text-align: center; }
+  html body :is(.in-stack-left, .guide-category-grid-lst-lft, .frm-lft) :is(h2, h3, p, .in-shop-hdr) { text-align: center; margin-inline: auto; }
+  html body :is(.in-stack-left, .guide-category-grid-lst-lft, .frm-lft) :is(.btnpadding, .innr-about-btn, .hm-banner-btn) { display: flex; justify-content: center; }
+}
