@@ -1,6 +1,7 @@
 import { findMany } from '@/lib/data'
 import { FooterFormBand } from '../Footer'
 import { Accordion, THEME_URL, excerptOf, html, strip, words, bodyText } from '../util'
+import { safeImg } from '@/lib/imageUrl'
 
 const version = (v?: string) => (v ? (/^version/i.test(v) ? v : `Version ${v}`) : '')
 
@@ -62,7 +63,7 @@ export async function DocumentPage({ doc, gc }: { doc: any; gc: any }) {
                 <div className="guides-grid">
                   {guides.docs.map((g: any) => (
                     <div className="guide-card" key={g.id}>
-                      <div className="guide-image"><img src={g.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`} alt={g.title} loading="lazy" /></div>
+                      <div className="guide-image"><img src={safeImg(g.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={g.title} loading="lazy" /></div>
                       <div className="guide-content"><h5>{g.title}</h5><p>{excerptOf(g, 15)}</p></div>
                       <div className="guide-card-link"><a href={`/guide/${g.slug}/`}>link</a></div>
                     </div>
@@ -78,7 +79,7 @@ export async function DocumentPage({ doc, gc }: { doc: any; gc: any }) {
                 {updates.docs.map((u: any) => (
                   <div className="update-card" key={u.id}>
                     <div className="update-top">
-                      {u.featuredImageUrl && <div className="update-image"><img src={u.featuredImageUrl} alt={u.title} /></div>}
+                      {safeImg(u.featuredImageUrl) && <div className="update-image"><img src={safeImg(u.featuredImageUrl)} alt={u.title} /></div>}
                       <div className="update-content">
                         {u.version && <span className="version-badge">{version(u.version)}</span>}
                         <h6>{u.title}</h6>

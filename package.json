@@ -23,6 +23,7 @@
     "import:wp": "tsx scripts/import-wp.ts",
     "media:regenerate": "tsx --env-file=.env scripts/regenerate-media.ts",
     "seo:rescore": "tsx --env-file=.env scripts/rescore-seo.ts",
+    "check:featured-images": "tsx --env-file=.env scripts/check-featured-images.ts",
     "check:indexing": "tsx scripts/check-indexing.ts",
     "import:media": "tsx --env-file=.env scripts/import-media.ts",
     "migrate": "payload migrate",

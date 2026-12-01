@@ -2,6 +2,7 @@ import { Crumbs } from '../Crumbs'
 import { getClient, findMany } from '@/lib/data'
 import { FooterFormBand } from '../Footer'
 import { Accordion, THEME_URL, excerptOf, strip } from '../util'
+import { safeImg } from '@/lib/imageUrl'
 
 type Kind = 'case' | 'guide' | 'update'
 const CFG: Record<Kind, { collection: string; base: string; archive: string; button?: string; words: number }> = {
@@ -9,7 +10,7 @@ const CFG: Record<Kind, { collection: string; base: string; archive: string; but
   guide: { collection: 'guides', base: '/guide', archive: '/guide-category', words: 10 },
   update: { collection: 'updates', base: '/updates', archive: '/update-category', words: 18 },
 }
-const cover = (d: any) => d.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`
+const cover = (d: any) => safeImg(d.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`
 const version = (v?: string) => (v ? (/^version/i.test(v) ? v : `Version ${v}`) : '')
 
 /** Cards used by the case-studies / guide / update listings (theme markup: .blog-card). */

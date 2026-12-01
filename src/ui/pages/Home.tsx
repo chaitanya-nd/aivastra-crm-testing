@@ -4,6 +4,7 @@ import { CardStack, CategoryShowcase, ScrollTicker, HeroShow, HScroll, Toggle, T
 import { attr, buttons, inline, load, q, qa, src, tx } from '../html'
 import { CtaBand, FaqSection } from '../shell'
 import { Words } from '../Words'
+import { safeImg } from '@/lib/imageUrl'
 
 const monthYear = (d?: string) => (d ? new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '')
 const Btn = ({ b, ghost = false }: { b: { text: string; href: string; newTab: boolean; demo: boolean; img?: string }; ghost?: boolean }) => (
@@ -323,7 +324,7 @@ export async function Home({ doc, gc }: { doc: any; gc: any }) {
               const href = `/${p.slug}/`
               return (
                 <article className="av-post" data-tilt data-reveal={i * 0.08} key={p.id}>
-                  <a href={href} className="av-post-img"><img src={p.featuredImageUrl || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} loading="lazy" /></a>
+                  <a href={href} className="av-post-img"><img src={safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} loading="lazy" /></a>
                   <div className="av-post-b">
                     <div className="av-meta"><span>{cat?.name ?? 'Blog'}</span><span>|</span><span>{monthYear(p.publishedAt)}</span></div>
                     <h3><a href={href}>{words(p.title, 8)}</a></h3>
