@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { log404, getGlobalContent, getSettings, resolvePath } from '@/lib/data'
 import { buildMetadata } from '@/lib/seo'
@@ -70,10 +69,9 @@ export default async function Page({ params }: Props) {
   }
   if (!hit && parseDateArchive(segments)) return <DateArchive segments={segments} page={page} />
   if (!hit) {
-    if (segments.length && !/\.[a-z0-9]{2,5}$/i.test(segments.at(-1)!)) {
-      const h = await headers()
-      void log404(`/${segments.join('/')}`, h.get('referer'), h.get('user-agent'))
-    }
+    // No headers() here: this route is ISR (revalidate), and a dynamic API in its render turns every 404 into a 500
+    // (DYNAMIC_SERVER_USAGE). The 404 monitor still records the URL and hit count.
+    if (segments.length && !/\.[a-z0-9]{2,5}$/i.test(segments.at(-1)!)) void log404(`/${segments.join('/')}`)
     notFound()
   }
 

@@ -90,7 +90,7 @@ async function redirectRule(req: NextRequest): Promise<NextResponse | null> {
   const { pathname, search } = req.nextUrl
   if (pathname === '/') return null
   try {
-    const r = await fetch(`${req.nextUrl.origin}/api/av/redirect?path=${encodeURIComponent(pathname)}&q=${encodeURIComponent(search)}`, { headers: { 'x-av-internal': process.env.PAYLOAD_SECRET || '' }, cache: 'no-store' })
+    const r = await fetch(`http://127.0.0.1:${process.env.PORT || 3100}/api/av/redirect?path=${encodeURIComponent(pathname)}&q=${encodeURIComponent(search)}`, { headers: { 'x-av-internal': process.env.PAYLOAD_SECRET || '' }, cache: 'no-store' })
     const hit = (await r.json()) as { code: number; to: string | null } | null
     if (!hit) return null
     if (hit.code === 410 || hit.code === 451) {
