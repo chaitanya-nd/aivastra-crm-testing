@@ -21,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
   return {
     metadataBase: new URL(SITE_URL),
+    // ?v=2: Cloudflare cached a 404 for the unversioned URL before the file was deployed.
+    icons: { icon: { url: '/brand/favicon.svg?v=2', type: 'image/svg+xml' } },
     title: { default: s.siteName, template: s.titleTemplate || '%s - AI Vastra' },
     description: s.defaultDescription || undefined,
     robots: crawlersBlocked(s) ? { index: false, follow: false } : undefined,
