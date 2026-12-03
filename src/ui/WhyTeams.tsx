@@ -61,7 +61,7 @@ export function WhyTeams({ variant = 'catalogue' }: { variant?: 'catalogue' | 't
               ] },
               { tab: 'Jewellery', items: [
                 { label: 'Earrings', src: '/results/jewellery/product-4.webp', out: '/results/jewellery/earrings-model.webp' },
-                { label: 'Bracelet', src: '/results/jewellery/product-2.webp', out: '/results/jewellery/bracelet-model.webp' },
+                { label: 'Bracelet', src: '/results/jewellery/product-3.webp', out: '/results/jewellery/bracelet-model.webp' },
                 { label: 'Necklace', src: '/results/jewellery/product-1.webp', out: '/results/jewellery/necklace-saree.webp' },
               ] },
             ]} />

@@ -8,7 +8,7 @@ import { extractHeadings } from '@/lib/richtext'
 import { withDefaultSchema, articleSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/dates'
 import { getPath } from '@/lib/urls'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { LwpToc } from './SinglePost'
 import { Crumbs } from '../Crumbs'
 import { THEME_URL, excerptOf, strip, texturize } from '../util'
@@ -46,7 +46,7 @@ export async function SingleGuide({ doc, gc }: { doc: any; gc: any }) {
         </main>
         <ArtCards title="Related Guides" items={related.docs.map((g: any) => ({ id: g.id, href: `/guide/${g.slug}/`, img: cover(g), title: g.title, text: excerptOf(g, 15) }))} linkLabel="Read guide" />
       </div>
-      <FooterFormBand className="singleblg" title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
     </>
   )
 }
@@ -90,7 +90,7 @@ export async function SingleCase({ doc, gc }: { doc: any; gc: any }) {
         </main>
         <ArtCards title="Explore More Case Studies" items={more.docs.map((c: any) => ({ id: c.id, href: `/case/${c.slug}/`, img: cover(c), title: c.title, text: excerptOf(c, 15) }))} linkLabel="View Case Study" />
       </div>
-      <FooterFormBand className="singleblg" title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
     </>
   )
 }

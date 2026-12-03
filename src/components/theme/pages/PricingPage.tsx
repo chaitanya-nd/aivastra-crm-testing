@@ -1,4 +1,4 @@
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { html, strip } from '../util'
 import { WhyTeams } from '@/ui/WhyTeams'
 import { WhySlot } from '@/ui/client/WhySlot'
@@ -26,7 +26,7 @@ export function PricingPage({ doc, gc }: { doc: any; gc: any }) {
         </div>
       </main>
       {slots.map((id, i) => <WhySlot key={id} id={id}><WhyTeams variant={i === 0 ? 'catalogue' : 'tryon'} /></WhySlot>)}
-      <FooterFormBand className="tryon-page" title={a.pricing_footer_title} content={strip(a.pricing_footer_content)} formTitle={a.pricing_footer_form_title} form={gc.contactForm} />
+      <CtaBand title={a.pricing_footer_title} content={strip(a.pricing_footer_content)} formTitle={a.pricing_footer_form_title} form={gc.contactForm} />
     </>
   )
 }

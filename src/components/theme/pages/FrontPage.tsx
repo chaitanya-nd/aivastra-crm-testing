@@ -1,5 +1,5 @@
 import { findMany } from '@/lib/data'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, excerptOf, html, THEME_URL, words } from '../util'
 import { safeImg } from '@/lib/imageUrl'
 
@@ -70,7 +70,7 @@ export async function FrontPage({ doc, gc }: { doc: any; gc: any }) {
       <section id="page-column" className="full-width">
         <Accordion a={a} />
       </section>
-      <FooterFormBand title={gc.footer_form_left_title} content={gc.footer_form_left_content} formTitle={gc.footer_form_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_form_left_title} content={gc.footer_form_left_content} formTitle={gc.footer_form_right_title} form={gc.contactForm} />
     </>
   )
 }

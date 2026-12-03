@@ -1,4 +1,4 @@
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, DemoButton, FormBlock, html, strip, texturize } from '../util'
 
 const Sub = ({ children }: { children?: string | null }) => (children ? <h6 className="cmn-sub-title">{strip(children)}</h6> : null)
@@ -20,8 +20,7 @@ export function CategoryPage({ doc, gc }: { doc: any; gc: any }) {
         <div className="container">
           {a.banner_top_title && (
             <div className="hm-banner-sec-cnt inr">
-              <h6>{strip(a.banner_top_title)} </h6>
-              <p className="inr-bnr-top-title-cnt">Ai Vastra</p>
+              <div className="banner-sub-headding">{strip(a.banner_top_title)} · Ai Vastra</div>
             </div>
           )}
           <div className="inr-bnr-title"><h1>{texturize(doc.title)}</h1></div>
@@ -206,7 +205,7 @@ export function CategoryPage({ doc, gc }: { doc: any; gc: any }) {
           <Accordion a={{ ...a, category_accordion_eyebrow: undefined }} />
         </section>
       </main>
-      <FooterFormBand className="tryon-page" title={a.category_form_title} content={a.category_form_content} formTitle="Get In Touch" form={gc.contactForm} />
+      <CtaBand title={a.category_form_title} content={a.category_form_content} formTitle="Get In Touch" form={gc.contactForm} />
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { findMany } from '@/lib/data'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, THEME_URL, excerptOf, html, strip, words, bodyText } from '../util'
 import { safeImg } from '@/lib/imageUrl'
 
@@ -99,7 +99,7 @@ export async function DocumentPage({ doc, gc }: { doc: any; gc: any }) {
           <Accordion a={{ ...a, category_accordion_title: a.category_accordion_eyebrow, category_accordion_eyebrow: strip(a.category_accordion_title) }} className="document-page" />
         </section>
       </div>
-      <FooterFormBand className="documentation" title={a.documentation_footer_top_title} content={strip(a.documentation_footer_top_content)} formTitle={a.documentation_footer_top_form_title} form={gc.contactForm} />
+      <CtaBand title={a.documentation_footer_top_title} content={strip(a.documentation_footer_top_content)} formTitle={a.documentation_footer_top_form_title} form={gc.contactForm} />
     </>
   )
 }

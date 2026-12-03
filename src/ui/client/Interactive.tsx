@@ -96,7 +96,7 @@ export function HScroll({ children }: { children: ReactNode }) {
 
 /** FAQ accordion with FAQPage microdata, animated height. */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<number | null>(0)
+  const [open, setOpen] = useState<number | null>(null)
   return (
     <div className="av-faq" itemScope itemType="https://schema.org/FAQPage">
       {items.map((it, n) => (

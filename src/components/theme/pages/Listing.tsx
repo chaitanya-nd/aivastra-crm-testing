@@ -1,6 +1,6 @@
 import { Crumbs } from '../Crumbs'
 import { getClient, findMany } from '@/lib/data'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, THEME_URL, excerptOf, strip } from '../util'
 import { safeImg } from '@/lib/imageUrl'
 
@@ -108,7 +108,7 @@ export async function ListingPage({ kind, doc, gc, term }: { kind: Kind; doc?: a
           </section>
         </div>
       )}
-      <FooterFormBand className="documentation" title={footer.title ?? gc.footer_top_left_title} content={footer.content ?? strip(gc.footer_top_left_content)} formTitle={footer.formTitle ?? gc.footer_top_right_title} form={gc.contactForm} />
+      <CtaBand title={footer.title ?? gc.footer_top_left_title} content={footer.content ?? strip(gc.footer_top_left_content)} formTitle={footer.formTitle ?? gc.footer_top_right_title} form={gc.contactForm} />
     </>
   )
 }

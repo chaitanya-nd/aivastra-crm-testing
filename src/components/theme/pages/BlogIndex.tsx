@@ -1,5 +1,5 @@
 import { findMany, getPluginSettings } from '@/lib/data'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { BlogCard } from '../BlogCards'
 import { LoadMore } from '../LoadMore'
 import { Accordion, FormBlock } from '../util'
@@ -68,7 +68,7 @@ export async function BlogIndex({ gc, page = 1, term, basePath = '/blog/', faqSo
           </section></div></div>
         </main>
       )}
-      <FooterFormBand className="blg" title={gc.footer_form_left_title} content={gc.footer_form_left_content} formTitle={gc.footer_form_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_form_left_title} content={gc.footer_form_left_content} formTitle={gc.footer_form_right_title} form={gc.contactForm} />
     </>
   )
 }

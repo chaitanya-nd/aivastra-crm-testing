@@ -11,7 +11,7 @@ export function Faq({ title, items, eyebrow }: { title?: string | null; items: I
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2>{title || 'Frequently asked questions'}</h2>
       {items.map((q, i) => (
-        <details key={i} open={i === 0}>
+        <details key={i}>
           <summary>{q.question}</summary>
           <p>{q.answer}</p>
         </details>
