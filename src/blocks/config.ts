@@ -233,6 +233,7 @@ export const HtmlBlock: Block = {
   fields: [
     { name: 'label', type: 'text', admin: { description: 'Internal name (e.g. the old ACF field).' } },
     { name: 'html', type: 'code', required: true, admin: { language: 'html' } },
+    { name: 'css', type: 'code', admin: { language: 'css', description: 'Optional. Applies only to this section (selectors are scoped automatically).' } },
   ],
 }
 

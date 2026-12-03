@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { findMany } from '@/lib/data'
+import { scopeCss } from '@/lib/scopeCss'
 import { withTrailingSlash } from '@/lib/urls'
 import { CMSLink } from './CMSLink'
 import { Faq } from './Faq'
@@ -188,7 +189,13 @@ export async function Blocks({ blocks, page = 1, basePath = '/' }: { blocks?: B[
                 </section>
               )
             case 'html':
-              return <section key={key} className="wp-html" dangerouslySetInnerHTML={{ __html: b.html }} />
+              if (!b.css) return <section key={key} className="wp-html" dangerouslySetInnerHTML={{ __html: b.html }} />
+              return (
+                <section key={key} className="wp-html" data-b={b.id}>
+                  <style dangerouslySetInnerHTML={{ __html: scopeCss(b.css, `.wp-html[data-b="${String(b.id).replace(/[^\w-]/g, '')}"]`) }} />
+                  <div dangerouslySetInnerHTML={{ __html: b.html }} />
+                </section>
+              )
             case 'postFeed':
               return <PostFeedBlock key={key} b={b} page={page} basePath={basePath} />
             case 'contactForm':

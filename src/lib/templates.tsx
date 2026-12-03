@@ -63,7 +63,13 @@ export async function PageTemplate({ doc, crumbs, page, basePath }: { doc: any; 
       {draft && <LivePreview />}
       <CustomSchema html={doc.meta?.customSchema} />
       {themedNode && <BodyClass classes={pageBodyClass(doc.template)} />}
-      {themedNode ?? (
+      {themedNode}
+      {themedNode && Array.isArray(doc.aiSections) && doc.aiSections.length > 0 && (
+        <div className="cms ai-sections">
+          <Blocks blocks={doc.aiSections} page={page} basePath={basePath} />
+        </div>
+      )}
+      {!themedNode && (
         <div className="cms">
           {doc.slug !== 'home' && crumbs.length > 0 && (
             <div className="container">
@@ -71,6 +77,7 @@ export async function PageTemplate({ doc, crumbs, page, basePath }: { doc: any; 
             </div>
           )}
           <Blocks blocks={doc.layout} page={page} basePath={basePath} />
+          {Array.isArray(doc.aiSections) && doc.aiSections.length > 0 && <Blocks blocks={doc.aiSections} page={page} basePath={basePath} />}
           {hasBody(doc) && (
             <article className="container narrow sec">
               <h1>{doc.title}</h1>

@@ -19,6 +19,7 @@ export const CAPS = {
   edit_theme_options: 'Menus, widgets and global content',
   manage_forms: 'Contact forms and messages',
   manage_options: 'Site and plugin settings',
+  use_ai: 'Use the AI page assistant',
 } as const
 export type Cap = keyof typeof CAPS
 
@@ -26,7 +27,7 @@ const ALL = Object.keys(CAPS) as Cap[]
 export const DEFAULT_CAPS: Record<Role, Cap[]> = {
   admin: ALL,
   seo: ALL,
-  editor: ['edit_posts', 'publish_posts', 'edit_others_posts', 'delete_posts', 'delete_others_posts', 'upload_files', 'manage_categories', 'moderate_comments', 'edit_theme_options', 'manage_forms'],
+  editor: ['edit_posts', 'publish_posts', 'edit_others_posts', 'delete_posts', 'delete_others_posts', 'upload_files', 'manage_categories', 'moderate_comments', 'edit_theme_options', 'manage_forms', 'use_ai'],
   author: ['edit_posts', 'publish_posts', 'delete_posts', 'upload_files'],
   contributor: ['edit_posts', 'delete_posts'],
   subscriber: [],

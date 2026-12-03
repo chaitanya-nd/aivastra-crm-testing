@@ -1,0 +1,29 @@
+/* AI sections (Pages → "AI sections" tab): the generic page-builder blocks from cms.css,
+   re-coloured so they sit naturally under the dark "Midnight" templates. Only affects .ai-sections. */
+.cms.ai-sections {
+  --bg: transparent;
+  --fg: #f4f2ee;
+  --muted: #a9a6b2;
+  --line: rgba(255, 255, 255, 0.1);
+  --brand: #3b82f6;
+  --soft: rgba(59, 130, 246, 0.12);
+  background: transparent;
+  color: #f4f2ee;
+  font-family: inherit;
+}
+.cms.ai-sections h2, .cms.ai-sections h3, .cms.ai-sections h4 { color: #f4f2ee; }
+.cms.ai-sections a { color: #7cb3ff; }
+.cms.ai-sections .feature, .cms.ai-sections .plan, .cms.ai-sections .quote, .cms.ai-sections .card,
+.cms.ai-sections .btn.secondary, .cms.ai-sections .tab-list button {
+  background: #0a0a0f;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f4f2ee;
+}
+.cms.ai-sections .btn.light { background: #f4f2ee; color: #000; }
+.cms.ai-sections .cta.dark { background: #0a0a0f; border-block: 1px solid rgba(255, 255, 255, 0.09); }
+.cms.ai-sections .cta.light { background: rgba(59, 130, 246, 0.1); color: #f4f2ee; }
+.cms.ai-sections .hero { background: transparent; }
+.cms.ai-sections .wp-html { width: min(1180px, 100% - 2rem); margin-inline: auto; padding: 3rem 0; }
+@media (max-width: 760px) {
+  .cms.ai-sections .two, .cms.ai-sections .g2, .cms.ai-sections .g3, .cms.ai-sections .g4 { grid-template-columns: 1fr; }
+}

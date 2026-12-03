@@ -15,6 +15,7 @@ import './cms.css'
 import './design.css'
 import '@/ui/ui.css'
 import '@/ui/dark.css'
+import './ai-sections.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()

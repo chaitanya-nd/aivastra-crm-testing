@@ -39,6 +39,7 @@ import { IndexingLog } from '@/collections/IndexingLog'
 import { Patterns } from '@/collections/Patterns'
 import { RankSnapshots } from '@/collections/RankSnapshots'
 import { ActivityLog } from '@/collections/ActivityLog'
+import { AiSessions, AiSettings } from '@/collections/AiSessions'
 import { AutoLinks } from '@/collections/AutoLinks'
 import { rankSnapshotTask } from '@/jobs/rankSnapshot'
 import { activityPlugin } from '@/hooks/activity'
@@ -130,12 +131,13 @@ export default buildConfig({
     Patterns,
     RankSnapshots,
     ActivityLog,
+    AiSessions,
     AutoLinks,
     MediaFolders,
     Comments,
   ],
   globals: [
-    RoleCapabilities, SiteSettings, Navigation, GlobalContent, PluginSettings],
+    RoleCapabilities, SiteSettings, Navigation, GlobalContent, PluginSettings, AiSettings],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures,

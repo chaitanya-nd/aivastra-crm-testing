@@ -12,6 +12,7 @@ Payload is embedded in Next.js, so ONE process serves the public site (`/`) and 
 
 | Command | What it does |
 |---|---|
+| `make setup` | **First run on a new machine**: creates `.env` from `.env.example` if it is missing, then does `make up` |
 | `make dev` | Local development: Postgres in Docker + hot-reload site/admin on http://localhost:3100 |
 | `make up` | **Everything in Docker** (Postgres + site + admin): migrates the DB, builds on first start, then serves on `:3100` |
 | `make logs` / `make down` | Follow logs / stop (data kept) |

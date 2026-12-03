@@ -1,7 +1,12 @@
-.PHONY: help dev up down logs build reset import seed migrate
+.PHONY: help setup dev up down logs build reset import seed migrate
 
 help:           ## list commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/ -/'
+
+setup:          ## first run on a new machine: create .env from .env.example if missing, then build + start everything in Docker
+	node -e "const f=require('fs');if(f.existsSync('.env'))console.log('.env exists, keeping it');else{f.copyFileSync('.env.example','.env');console.log('Created .env from .env.example (edit secrets before deploying)')}"
+	docker compose --profile app up -d --build
+	@echo Ready: http://localhost:3100  admin: http://localhost:3100/admin
 
 dev:            ## local dev: Postgres in Docker + site & admin with hot reload (http://localhost:3100, /admin)
 	docker compose up -d --wait postgres

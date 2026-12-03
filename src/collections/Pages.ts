@@ -29,6 +29,13 @@ export const Pages = contentCollection({
           ],
         },
         {
+          label: 'AI sections',
+          description: 'Sections built with the AI assistant (or by hand). They appear below the template content. Drag to reorder.',
+          fields: [
+            { name: 'aiSections', type: 'blocks', blocks: pageBlocks, labels: { singular: 'AI section', plural: 'AI sections' } },
+          ],
+        },
+        {
           label: 'Legacy data',
           description: 'Original WordPress values (read-only reference).',
           fields: [
@@ -38,6 +45,7 @@ export const Pages = contentCollection({
         },
       ],
     },
+    { type: 'ui', name: 'aiAssistant', admin: { components: { Field: '/components/admin/ai/PageAssistant#PageAssistant' } } },
     { type: 'ui', name: 'pageContentCode', admin: { components: { Field: '/components/admin/wp/PageCodeEditor#PageCodeEditor' } } },
     { type: 'ui', name: 'pageCode', admin: { components: { Field: '/components/admin/wp/PageCode#PageCode' } } },
     {

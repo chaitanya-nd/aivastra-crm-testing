@@ -83,6 +83,7 @@ export interface Config {
     patterns: Pattern;
     'rank-snapshots': RankSnapshot;
     'activity-log': ActivityLog;
+    'ai-sessions': AiSession;
     'auto-links': AutoLink;
     'media-folders': MediaFolder;
     comments: Comment;
@@ -113,6 +114,7 @@ export interface Config {
     patterns: PatternsSelect<false> | PatternsSelect<true>;
     'rank-snapshots': RankSnapshotsSelect<false> | RankSnapshotsSelect<true>;
     'activity-log': ActivityLogSelect<false> | ActivityLogSelect<true>;
+    'ai-sessions': AiSessionsSelect<false> | AiSessionsSelect<true>;
     'auto-links': AutoLinksSelect<false> | AutoLinksSelect<true>;
     'media-folders': MediaFoldersSelect<false> | MediaFoldersSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
@@ -135,6 +137,7 @@ export interface Config {
     navigation: Navigation;
     'global-content': GlobalContent;
     'plugin-settings': PluginSetting;
+    'ai-settings': AiSetting;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -143,6 +146,7 @@ export interface Config {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'global-content': GlobalContentSelect<false> | GlobalContentSelect<true>;
     'plugin-settings': PluginSettingsSelect<false> | PluginSettingsSelect<true>;
+    'ai-settings': AiSettingsSelect<false> | AiSettingsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -828,6 +832,23 @@ export interface Page {
     [k: string]: unknown;
   } | null;
   layout?:
+    | (
+        | HeroBlock
+        | RichTextBlock
+        | ImageTextBlock
+        | FeatureGridBlock
+        | StepsBlock
+        | TabsBlock
+        | FAQBlock
+        | TestimonialsBlock
+        | PricingBlock
+        | CTABlock
+        | PostFeedBlock
+        | ContactFormBlock
+        | HtmlBlock
+      )[]
+    | null;
+  aiSections?:
     | (
         | HeroBlock
         | RichTextBlock
@@ -2807,6 +2828,10 @@ export interface HtmlBlock {
    */
   label?: string | null;
   html: string;
+  /**
+   * Optional. Applies only to this section (selectors are scoped automatically).
+   */
+  css?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'html';
@@ -2894,6 +2919,55 @@ export interface ActivityLog {
   user?: (number | null) | User;
   userEmail?: string | null;
   ip?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Every request made to the AI page assistant. Read-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-sessions".
+ */
+export interface AiSession {
+  id: number;
+  user?: (number | null) | User;
+  userEmail?: string | null;
+  collectionSlug?: string | null;
+  docId?: string | null;
+  prompt?: string | null;
+  reply?: string | null;
+  /**
+   * Validated sections / SEO the assistant proposed.
+   */
+  proposal?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  warnings?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  error?: string | null;
+  provider?: string | null;
+  model?: string | null;
+  inputTokens?: number | null;
+  outputTokens?: number | null;
+  costUsd?: number | null;
+  ms?: number | null;
+  /**
+   * The editor applied this proposal to a draft.
+   */
+  applied?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3234,6 +3308,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'activity-log';
         value: number | ActivityLog;
+      } | null)
+    | ({
+        relationTo: 'ai-sessions';
+        value: number | AiSession;
       } | null)
     | ({
         relationTo: 'auto-links';
@@ -3851,6 +3929,23 @@ export interface PagesSelect<T extends boolean = true> {
         contactForm?: T | ContactFormBlockSelect<T>;
         html?: T | HtmlBlockSelect<T>;
       };
+  aiSections?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        richText?: T | RichTextBlockSelect<T>;
+        imageText?: T | ImageTextBlockSelect<T>;
+        featureGrid?: T | FeatureGridBlockSelect<T>;
+        steps?: T | StepsBlockSelect<T>;
+        tabs?: T | TabsBlockSelect<T>;
+        faq?: T | FAQBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        pricing?: T | PricingBlockSelect<T>;
+        cta?: T | CTABlockSelect<T>;
+        postFeed?: T | PostFeedBlockSelect<T>;
+        contactForm?: T | ContactFormBlockSelect<T>;
+        html?: T | HtmlBlockSelect<T>;
+      };
   legacyTemplate?: T;
   legacyFields?: T;
   template?: T;
@@ -4190,6 +4285,7 @@ export interface ContactFormBlockSelect<T extends boolean = true> {
 export interface HtmlBlockSelect<T extends boolean = true> {
   label?: T;
   html?: T;
+  css?: T;
   id?: T;
   blockName?: T;
 }
@@ -5015,6 +5111,30 @@ export interface ActivityLogSelect<T extends boolean = true> {
   user?: T;
   userEmail?: T;
   ip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-sessions_select".
+ */
+export interface AiSessionsSelect<T extends boolean = true> {
+  user?: T;
+  userEmail?: T;
+  collectionSlug?: T;
+  docId?: T;
+  prompt?: T;
+  reply?: T;
+  proposal?: T;
+  warnings?: T;
+  error?: T;
+  provider?: T;
+  model?: T;
+  inputTokens?: T;
+  outputTokens?: T;
+  costUsd?: T;
+  ms?: T;
+  applied?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -6108,6 +6228,29 @@ export interface PluginSetting {
   createdAt?: string | null;
 }
 /**
+ * Chat assistant on the page editor. The server must also have AI_ENABLED=true and an API key.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-settings".
+ */
+export interface AiSetting {
+  id: number;
+  /**
+   * Kill switch. Turn off to hide the assistant for everyone immediately.
+   */
+  enabled?: boolean | null;
+  /**
+   * How the copy should sound. e.g. "Confident, plain English, short sentences, speaks to fashion brand owners."
+   */
+  brandVoice?: string | null;
+  /**
+   * Things the assistant must always or never do. One per line.
+   */
+  rules?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -6469,6 +6612,18 @@ export interface PluginSettingsSelect<T extends boolean = true> {
   newsSitemap?: T;
   newsPublicationName?: T;
   videoSitemap?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-settings_select".
+ */
+export interface AiSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  brandVoice?: T;
+  rules?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
