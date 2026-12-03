@@ -1,5 +1,5 @@
 import { Accordion, DemoButton, html, strip, texturize } from '../util'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 
 const Sub = ({ c }: { c?: string }) => (c ? <h6 className="cmn-sub-title">{strip(c)}</h6> : null)
 const Ttl = ({ c }: { c?: string }) => (c ? <h2 className="text-heading cmn-title">{strip(c)}</h2> : null)
@@ -39,7 +39,7 @@ export function MarketplacesPage({ doc, gc }: { doc: any; gc: any }) {
       <section id="main-heading" className="tryon">
         <div className="container">
           <div className="market-bnr-cnt">
-            {a.banner_top_title && <div className="hm-banner-sec-cnt inr"><p className="inr-bnr-top-title-cnt">{strip(a.banner_top_title)} </p></div>}
+            {a.banner_top_title && <div className="hm-banner-sec-cnt inr"><div className="banner-sub-headding">{strip(a.banner_top_title)}</div></div>}
             <div className="inr-bnr-title"><h1>{texturize(doc.title)}</h1></div>
             {a.sub_title && <p className="market-sub-title">{strip(a.sub_title)}</p>}
             {a.description && <p dangerouslySetInnerHTML={html(a.description)} />}
@@ -167,7 +167,7 @@ export function MarketplacesPage({ doc, gc }: { doc: any; gc: any }) {
           <Accordion a={{ ...a, category_accordion_title: 'Virtual Try-On FAQs ', category_accordion_eyebrow: undefined }} />
         </section>
       </main>
-      <FooterFormBand className="tryon-page" title="Experience the Future of Fashion Visualization" content="Create premium fashion catalogues and immersive virtual try-on experiences that help your business grow faster." formTitle="Get In Touch" form={gc.contactForm} />
+      <CtaBand title="Experience the Future of Fashion Visualization" content="Create premium fashion catalogues and immersive virtual try-on experiences that help your business grow faster." formTitle="Get In Touch" form={gc.contactForm} />
     </>
   )
 }

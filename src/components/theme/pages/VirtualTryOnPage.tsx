@@ -1,4 +1,4 @@
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { html, strip } from '../util'
 import { CardStack } from '@/ui/client/Interactive'
 
@@ -154,7 +154,7 @@ export function VirtualTryOnPage({ doc, gc }: { doc: any; gc: any }) {
           )}
         </section>
       </main>
-      <FooterFormBand className="tryon-page" title={g('footer_top_title')} content={strip(g('footer_top_content'))} formTitle={g('footer_form_title')} form={gc.contactForm} />
+      <CtaBand title={g('footer_top_title')} content={strip(g('footer_top_content'))} formTitle={g('footer_form_title')} form={gc.contactForm} />
     </>
   )
 }

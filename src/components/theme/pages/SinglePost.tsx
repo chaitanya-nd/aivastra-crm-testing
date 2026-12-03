@@ -12,7 +12,7 @@ import { type Heading, extractHeadings } from '@/lib/richtext'
 import { withDefaultSchema, articleSchema, breadcrumbSchema, faqSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/dates'
 import { getPath, SITE_URL } from '@/lib/urls'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { ArtCards, ArtCover, ArtHero } from './Article'
 import { Accordion, FormBlock, excerptOf, strip, THEME_URL, texturize } from '../util'
 import { safeImg } from '@/lib/imageUrl'
@@ -20,15 +20,24 @@ import { safeImg } from '@/lib/imageUrl'
 let dateSettings: any = null
 const fmt = (d?: string) => formatDate(d, dateSettings)
 
+const SHARE_ICONS = {
+  copy: <path fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />,
+  twitter: <path fill="#1D9BF0" d="M23.95 4.57a10 10 0 0 1-2.82.77 4.96 4.96 0 0 0 2.16-2.72c-.95.56-2 .96-3.12 1.18a4.92 4.92 0 0 0-8.39 4.48A13.93 13.93 0 0 1 1.64 3.16a4.92 4.92 0 0 0 1.52 6.57 4.9 4.9 0 0 1-2.23-.61v.06a4.92 4.92 0 0 0 3.95 4.83 4.96 4.96 0 0 1-2.21.08 4.94 4.94 0 0 0 4.6 3.42A9.87 9.87 0 0 1 0 19.54 13.94 13.94 0 0 0 7.55 21.75c9.05 0 14-7.5 14-13.98 0-.21 0-.42-.02-.63a9.94 9.94 0 0 0 2.46-2.55z" />,
+  facebook: <path fill="#1877F2" d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08v-3.47h3.05V9.43c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.38C19.61 23.02 24 18.06 24 12.07z" />,
+  linkedin: <path fill="#0A66C2" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.04c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />,
+}
+
+const shareIcon = (name: keyof typeof SHARE_ICONS) => <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">{SHARE_ICONS[name]}</svg>
+
 function Share({ url, title }: { url: string; title: string }) {
   const u = encodeURIComponent(url)
   const t = encodeURIComponent(title)
   return (
     <div className="share-buttons">
-      <a className="copy-btn" data-link={url} href="">Copy</a>
-      <a className="twitter" target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?url=${u}&text=${t}`}>Twitter</a>
-      <a className="facebook" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}>Facebook</a>
-      <a className="linkedin" target="_blank" rel="noopener" href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}>LinkedIn</a>
+      <a className="copy-btn" data-link={url} href="">{shareIcon('copy')}Copy</a>
+      <a className="twitter" target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?url=${u}&text=${t}`}>{shareIcon('twitter')}Twitter</a>
+      <a className="facebook" target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}>{shareIcon('facebook')}Facebook</a>
+      <a className="linkedin" target="_blank" rel="noopener" href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}>{shareIcon('linkedin')}LinkedIn</a>
     </div>
   )
 }
@@ -207,7 +216,7 @@ export async function SinglePost({ doc, gc, collection = 'posts', part = 1 }: { 
         </main>
         <ArtCards title="Read More" items={(readMore as any[]).map((p: any) => ({ id: p.id, href: `/${p.slug}/`, img: safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`, title: p.title, text: excerptOf(p, 18) }))} linkLabel="Read article" action={{ label: 'View More Blogs', href: '/blog/' }} />
       </div>
-      <FooterFormBand className="singleblg" title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
     </>
   )
 }

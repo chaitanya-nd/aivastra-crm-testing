@@ -662,7 +662,7 @@ button.tab-btn.active:not(.vastra-tabs *) { background: #0b0b12 !important; colo
 .av-showcase-dots button { width: 10px; height: 10px; }
 .av-showcase-tabs { justify-content: flex-start; gap: 12px; }
 .av-showcase-strip { scroll-behavior: auto !important; }
-.av-step:nth-child(2) { transform: none !important; }
+.av-step:nth-child(2) { transform: none; }
 .av-step-img { background: #e2e2e4 !important; }
 .av-step-img img { mix-blend-mode: multiply; }
 .av-split-t .av-btn { margin-top: 36px !important; padding: 14px 18px 14px 28px !important; }
@@ -902,7 +902,7 @@ footer img[src*="av-logo-horizontal"] { filter: none !important; height: 52px; w
 .av-step:nth-child(1) .av-step-top img { animation: avUpload 2.6s ease-in-out infinite; }
 @keyframes avUpload { 0%, 100% { translate: 0 0; } 40% { translate: 0 -7px; } 60% { translate: 0 -7px; } }
 .av-step:nth-child(2) .av-step-top img { animation: avBreathe 3.2s ease-in-out infinite; }
-@keyframes avBreathe { 0%, 100% { scale: 1; filter: drop-shadow(0 0 0 rgba(59,130,246,0)); } 50% { scale: 1.12; filter: drop-shadow(0 0 8px rgba(59,130,246,.9)); } }
+@keyframes avBreathe { 0%, 100% { translate: 0 0; scale: 1; filter: drop-shadow(0 0 0 rgba(59,130,246,0)); } 50% { translate: 0 -7px; scale: 1.12; filter: drop-shadow(0 0 8px rgba(59,130,246,.9)); } }
 .av-step:nth-child(3) .av-step-top img { animation: avTilt 3.4s ease-in-out infinite; }
 @keyframes avTilt { 0%, 100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
 
@@ -1655,3 +1655,347 @@ html body .av-mnav .av-btn { align-self: center; }
   html body :is(.in-stack-left, .guide-category-grid-lst-lft, .frm-lft) :is(h2, h3, p, .in-shop-hdr) { text-align: center; margin-inline: auto; }
   html body :is(.in-stack-left, .guide-category-grid-lst-lft, .frm-lft) :is(.btnpadding, .innr-about-btn, .hm-banner-btn) { display: flex; justify-content: center; }
 }
+
+/* Shopify page: intro paragraphs were hard-coded #141414 (invisible on the dark background) */
+html body.page-template-shopify-page .developer-needed p,
+html body .inr-shoppers-sec .inr-shop-cnt p { color: rgba(255,255,255,.72) !important; }
+
+/* Shopify "How it works" right column: list items were hard-coded #141414 (invisible on dark) */
+html body.page-template-shopify-page .guide-category-prjt.inr-why-right li { color: rgba(255,255,255,.88) !important; }
+
+/* Shopify "How it works" step badges (01–04): black fill, keep the blue gradient ring */
+html body.page-template-shopify-page .Shopify-why-teams-itm-title::before {
+  background: linear-gradient(#000, #000) padding-box, linear-gradient(to right, #3b82f6, #38bdf8) border-box !important;
+}
+
+/* Shopify "How it works": flat steps — no outer card box, a continuous blue line through the 01–04 badges */
+html body.page-template-shopify-page .shopify-guide-category-grid.inr-why-blk::before { display: none; }
+html body.page-template-shopify-page .shopify-guide-category-grid.inr-why-blk .guide-category-card {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; margin: 0 !important; overflow: visible !important; transform: none !important; position: relative;
+}
+html body.page-template-shopify-page .shopify-guide-category-grid.inr-why-blk .guide-category-card::after { display: none !important; }
+html body.page-template-shopify-page .shopify-guide-category-grid.inr-why-blk .guide-category-card::before {
+  content: ""; position: absolute; left: 21px; top: 24px; width: 2px; height: 100%; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, #3b82f6, #38bdf8); animation: none !important; opacity: 1 !important; border: 0; inset-inline-end: auto;
+}
+html body.page-template-shopify-page .shopify-guide-category-grid.inr-why-blk .guide-category-card:last-child::before { display: none; }
+html body.page-template-shopify-page .Shopify-why-teams-itm-title.inner-why-sec { margin-bottom: 18px !important; position: relative; z-index: 1; }
+
+/* Header store icon buttons */
+html body .av-hdr-cta .av-store { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); transition: border-color .2s, background .2s, transform .2s; }
+html body .av-hdr-cta .av-store:hover { border-color: #38bdf8; background: rgba(56,189,248,.14); transform: translateY(-1px); }
+@media (max-width: 1240px) { html body .av-hdr-cta .av-store { display: none; } }
+
+/* Contact card: align email / phone / Follow Us on one left edge, give the socials room */
+html body .contact-frm-lft .frm-blk { padding: 32px 36px; }
+html body .contact-frm-lft .frm-blk .ftr-contact { margin-bottom: 28px; }
+html body .contact-frm-lft .frm-blk .ftr-contact .ftr-links { padding-left: 0; margin-bottom: 18px; }
+html body .contact-frm-lft .frm-blk .ftr-contact .ftr-links::before { display: none; }
+html body .contact-frm-lft .frm-blk .share-scl-blk h4 { margin: 0 0 16px; color: rgba(255,255,255,.88) !important; }
+html body .contact-frm-lft .frm-blk .share-scl-icon-blk { gap: 26px; padding-left: 0; margin-top: 0; align-items: center; }
+html body .contact-frm-lft .frm-blk .share-scl-icon a { margin: 0; transform: none; }
+
+/* Contact page: "Not sure which plan" band centred */
+html body .ftr-form-sctn.cntinner .form-sec { justify-content: center !important; }
+html body .ftr-form-sctn.cntinner .frm-lft { width: 100% !important; max-width: 900px; margin-inline: auto; text-align: center; padding-bottom: 0 !important; display: flex; flex-direction: column; align-items: center; }
+html body .ftr-form-sctn.cntinner .frm-lft :is(h2, p) { text-align: center !important; margin-inline: auto; }
+html body .ftr-form-sctn.cntinner .innr-form-btn { display: flex; justify-content: center; width: 100%; }
+
+/* Blogs page: newsletter band centred */
+html body .blg-form-sctn .blg-form-sec { width: 100% !important; max-width: 760px; margin-inline: auto; text-align: center; }
+html body .blg-form-sctn .blg-form-sec :is(h2, p, label) { text-align: center !important; margin-inline: auto; }
+html body .blg-form-sctn .blg-form-sec form, html body .blg-form-sctn .blg-form-sec .wpcf7 { text-align: center; }
+html body .blg-form-sctn .blg-form-sec :is(input:not([type=submit]), textarea) { text-align: left; }
+html body .blg-form-sctn .blg-form-sec :is(button[type=submit], input[type=submit]) { margin-inline: auto; display: inline-flex; }
+
+/* Blog cards: space the category | date meta line */
+html body .card-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+html body .card-meta-line .card-meta-divider { margin: 0; opacity: .5; }
+
+/* Shopify "How it works": steps are flat text beside the blue line (no boxes) */
+html body.page-template-shopify-page .Shopify-why-teams-itm-title.inner-why-sec .inr-why-item {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 0 16px !important;
+}
+html body.page-template-shopify-page .guide-category-grid-lst { align-items: flex-start; }
+html body.page-template-shopify-page .guide-category-prjt.inr-why-right { align-self: flex-start; }
+
+/* Category + Marketplaces hero eyebrow: same animated pill as the Shopify page, centred */
+html body:is(.page-template-category, .page-template-market-places) #main-heading .hm-banner-sec-cnt.inr { display: flex; justify-content: center; text-align: center; }
+html body:is(.page-template-category, .page-template-market-places) #main-heading .banner-sub-headding { margin-inline: auto; }
+
+/* Two buttons side by side: first = filled gradient, second = dark outlined (ghost) */
+html body :is(.cmn-btn-lst, .hm-banner-btn-lsting) { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+html body :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn,
+html body .cmn-btn-lst a.cmn-btn.cmn-btn-two {
+  background: rgba(255,255,255,.04) !important; background-image: none !important;
+  border: 1px solid rgba(255,255,255,.22) !important; box-shadow: none !important; backdrop-filter: blur(8px);
+}
+html body :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn:hover,
+html body .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.5) !important; }
+html body :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn::before,
+html body .cmn-btn-lst a.cmn-btn.cmn-btn-two::before { background-color: rgba(255,255,255,.12) !important; }
+/* Shopify hero/footer: the Shopify install button is the filled one, the demo button the ghost */
+html body .hm-banner-btn-lsting:has(a[href*="shopify"]) > .hm-banner-btn:has(a[href*="shopify"]) { order: -1; }
+html body .hm-banner-btn-lsting:has(a[href*="shopify"]) > .hm-banner-btn:has(a[href*="shopify"]) a.cmn-btn { background: var(--av-btn-grad) !important; border-color: transparent !important; box-shadow: var(--av-btn-glow) !important; backdrop-filter: none; }
+html body .hm-banner-btn-lsting:has(a[href*="shopify"]) > .hm-banner-btn:not(:has(a[href*="shopify"])) a.cmn-btn { background: rgba(255,255,255,.04) !important; background-image: none !important; border: 1px solid rgba(255,255,255,.22) !important; box-shadow: none !important; }
+
+/* same ghost rule where the page-column ID selector wins (e.g. "Start Free Trial" in the models band) */
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two {
+  background: rgba(255,255,255,.04) !important; background-image: none !important;
+  border: 1px solid rgba(255,255,255,.22) !important; box-shadow: none !important; backdrop-filter: blur(8px);
+}
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn:hover,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.5) !important; }
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn::before,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two::before { background-color: rgba(255,255,255,.12) !important; }
+
+/* Category stat cards (10X / 80% / 100%): breathing room on top, text centred in the card */
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-card { padding: 32px 28px !important; text-align: center; display: flex; flex-direction: column; align-items: center; }
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-card .hm-brand-choose-stat { margin-bottom: 14px; }
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-card :is(h6, h4, p) { text-align: center; margin-inline: auto; max-width: 100%; }
+
+/* stat cards: identical width and height */
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-grid { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 20px; }
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-grid > .hm-brand-choose-card { flex: 1 1 280px !important; width: auto !important; max-width: 400px !important; margin: 0 !important; justify-content: flex-start; min-height: 100%; }
+
+/* ghost button arrow circle: neutral dark grey, white arrow */
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn::before,
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn:hover::before,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two::before,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover::before,
+html body .cmn-btn-lst a.cmn-btn.cmn-btn-two::before,
+html body .hm-banner-btn-lsting:has(a[href*="shopify"]) > .hm-banner-btn:not(:has(a[href*="shopify"])) a.cmn-btn::before { background-color: #2b2b2e !important; background-image: none !important; }
+
+/* buttons keep white text on hover (never the white fill that hides it) */
+html body a.cmn-btn:hover, html body #page-column a.cmn-btn:hover, html body a.cmn-btn:focus-visible { color: #fff !important; -webkit-text-fill-color: #fff !important; background: var(--av-btn-grad) !important; }
+html body :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn:hover,
+html body #page-column :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2)) a.cmn-btn:hover,
+html body #page-column .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover { background: rgba(255,255,255,.12) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+html body:not(#x) :is(.cmn-btn-lst > .contact-btn:nth-child(2), .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2), .cmn-btn-lst) a.cmn-btn:is(.cmn-btn-two, :where(.contact-btn:nth-child(2) *))::before,
+html body:not(#x) .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover::before { background-color: #2b2b2e !important; background-image: none !important; }
+
+html body:not(#x):not(#y) a.cmn-btn:hover::before, html body:not(#x):not(#y) a.cmn-btn:focus-visible::before { background-color: rgba(255,255,255,.22) !important; background-image: none !important; }
+html body:not(#x):not(#y) .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover::before,
+html body:not(#x):not(#y) .cmn-btn-lst > .contact-btn:nth-child(2) a.cmn-btn:hover::before,
+html body:not(#x):not(#y) .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2) a.cmn-btn:hover::before { background-color: #2b2b2e !important; background-image: none !important; }
+
+/* ghost button: stays dark on hover (no lightening), bold white arrow */
+html body:not(#x):not(#y) .cmn-btn-lst a.cmn-btn.cmn-btn-two,
+html body:not(#x):not(#y) .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover,
+html body:not(#x):not(#y) .cmn-btn-lst > .contact-btn:nth-child(2) a.cmn-btn,
+html body:not(#x):not(#y) .cmn-btn-lst > .contact-btn:nth-child(2) a.cmn-btn:hover,
+html body:not(#x):not(#y) .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2) a.cmn-btn,
+html body:not(#x):not(#y) .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2) a.cmn-btn:hover { background: #101012 !important; background-image: none !important; border: 1px solid rgba(255,255,255,.2) !important; filter: none !important; box-shadow: none !important; }
+html body:not(#x):not(#y) .cmn-btn-lst a.cmn-btn.cmn-btn-two:hover,
+html body:not(#x):not(#y) .cmn-btn-lst > .contact-btn:nth-child(2) a.cmn-btn:hover,
+html body:not(#x):not(#y) .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2) a.cmn-btn:hover { border-color: rgba(255,255,255,.4) !important; }
+html body:not(#x):not(#y) .cmn-btn-lst a.cmn-btn.cmn-btn-two::after,
+html body:not(#x):not(#y) .cmn-btn-lst > .contact-btn:nth-child(2) a.cmn-btn::after,
+html body:not(#x):not(#y) .hm-banner-btn-lsting > .hm-banner-btn:nth-child(2) a.cmn-btn::after { font-weight: 700; font-size: 17px; }
+
+html body:not(#x):not(#y) a.cmn-btn-two:hover::before, html body:not(#x):not(#y) #page-column a.cmn-btn-two:hover::before { filter: none !important; }
+
+/* no tinted (yellow/pink) arrow circle on any button state */
+html body:not(#x):not(#y) a.cmn-btn-two::before, html body:not(#x):not(#y) #page-column a.cmn-btn-two::before,
+html body:not(#x):not(#y) a.cmn-btn::before, html body:not(#x):not(#y) a.cmn-btn:hover::before { filter: none !important; }
+
+/* before/after photo: wrapper must hug the image (flex stretch made it taller on tablet/laptop, shifting the arrow badge) */
+html body .virtual-blk-right { align-self: flex-start; height: fit-content; }
+html body .virtual-blk-right > img { display: block; width: 100%; height: auto; }
+
+/* mobile footer: link columns balanced - brand full width, link columns 2-up, a lone last column centred across both */
+@media (max-width: 640px) {
+  html body .av-ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; align-items: start; }
+  html body .av-ftr-grid > .av-ftr-brand { grid-column: 1 / -1; }
+  html body .av-ftr-grid > .av-ftr-col:last-child:nth-child(even) { grid-column: 1 / -1; }
+  html body .av-ftr-col { width: 100%; }
+  html body .av-ftr-col ul { display: grid; gap: 14px; justify-items: center; margin: 0; }
+  html body .av-ftr-col li { margin: 0 !important; }
+}
+
+/* Virtual try-on "Simple for Shoppers" step cards: breathing room on mobile/tablet */
+@media (max-width: 1024px) {
+  html body .virtual-page .steps-cnt { margin-bottom: 28px; }
+  html body .virtual-page .step-card { padding: 18px !important; }
+  html body .virtual-page .step-card .step-top { padding: 0 !important; margin-bottom: 16px; gap: 14px; align-items: center; }
+  html body .virtual-page .step-card .step-top-img { margin: 0 !important; }
+  html body .virtual-page .step-card .step-top-img img { display: block; width: 100%; border-radius: 16px; }
+  html body .virtual-page .steps-list { gap: 20px; }
+}
+
+/* Shopify "Four Steps": space between the video and the step list on tablet/mobile, and side gutters */
+@media (max-width: 1024px) {
+  html body .shopify-guide-category-grid.inr-why-blk { padding-inline: 12px; }
+  html body .shopify-guide-category-grid .guide-category-prjt.inr-why-right { margin: 0 0 36px; }
+}
+
+/* pricing: currency selector centred on every screen size */
+html body .av-currency-toggle-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-inline: auto; text-align: center; width: 100%; }
+html body .av-currency-toggle-wrap .av-currency-toggle { margin-inline: 0; }
+
+/* mobile footer v2: Solutions + Categories full width (Categories list in 2 columns), then Marketplaces beside Company / Resources */
+@media (max-width: 640px) {
+  html body .av-ftr-grid > .av-ftr-col:nth-child(2) { grid-column: 1 / -1; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(3) { grid-column: 1 / -1; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(4) { grid-column: 1; grid-row: span 2; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(5) { grid-column: 2; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(6) { grid-column: 2 !important; }
+}
+
+/* category stat cards on mobile: icon must not overlap the number */
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-card .hm-brand-choose-stat { gap: 12px !important; }
+html body:is(.page-template-category, .page-template-market-places) .hm-brand-choose-card .hm-brand-icon { margin: 0 !important; flex: none; }
+
+/* tablet / small-laptop footer (641–1180px): brand block on top, three balanced link columns underneath */
+@media (min-width: 641px) and (max-width: 1180px) {
+  html body .av-ftr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; align-items: start; text-align: center; justify-items: center; }
+  html body .av-ftr-grid > * { text-align: center; }
+  html body .av-ftr-grid > .av-ftr-brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+  html body .av-ftr-brand .av-ftr-loc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; text-align: center; width: auto; max-width: 640px; }
+  html body .av-ftr-brand .av-ftr-loc p { margin-inline: auto; }
+  html body .av-ftr-brand .av-ftr-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  html body .av-ftr-brand .av-ftr-soc { justify-content: center; }
+  html body .av-ftr-grid :is(h4, h5, .av-eyebrow) { justify-content: center; text-align: center; }
+  html body .av-ftr-col { width: 100%; }
+  html body .av-ftr-col ul { justify-items: center; padding: 0; margin: 0; }
+  html body .av-ftr-grid > .av-ftr-col:nth-child(2) { grid-column: 1; grid-row: 2; }        /* Solutions */
+  html body .av-ftr-grid > .av-ftr-col:nth-child(4) { grid-column: 1; grid-row: 3 / span 2; } /* Marketplaces */
+  html body .av-ftr-grid > .av-ftr-col:nth-child(3) { grid-column: 2; grid-row: 2 / span 3; } /* Categories */
+  html body .av-ftr-grid > .av-ftr-col:nth-child(5) { grid-column: 3; grid-row: 2; }        /* Company */
+  html body .av-ftr-grid > .av-ftr-col:nth-child(6) { grid-column: 3; grid-row: 3; }        /* Resources */
+}
+
+/* before/after arrow: the picture has its own arrow baked in at 47.7% / 45.4%; scale the image so that point lands on the exact centre, then cover it with the badge */
+@media (max-width: 1024px) {
+  html body .virtual-blk-right { overflow: hidden; border-radius: 16px; }
+  html body .virtual-blk-right > img { transform: scale(1.1); transform-origin: 24.7% 0; }
+  html body .virtual-blk-right::after { left: 50%; top: 50%; width: 8.2%; }
+}
+
+/* blog / article card thumbnails: no zoom on hover, so the contact strip baked into each image stays fully visible */
+html body :is(.av-art-card, .hmblg-item, .blog-card, .av-post, .guide-card, .update-card, .hm-catlgue-crtion-itm):hover img,
+html body :is(.av-art-card, .hmblg-item, .blog-card, .av-post, .guide-card, .update-card, .hm-catlgue-crtion-itm) img:hover {
+  transform: none !important; scale: none !important;
+}
+
+/* article cover: show the whole image (the contact strip lives at the bottom of each one) */
+html body .av-art-cover { width: fit-content !important; max-width: min(1080px, calc(100% - 40px)) !important; margin-inline: auto !important; }
+html body .av-art-cover img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 420px !important; object-fit: contain !important; margin-inline: auto; }
+
+html body main .av-art-related h2, html body main .av-art-card h3, html body main .av-art-card h2 { letter-spacing: -.005em !important; }
+
+
+/* headings inside blog posts: same fix (Poppins, normal tracking) */
+html body main .av-prose :is(h1, h2, h3, h4), html body main .av-prose :is(h1, h2, h3, h4) * { font-family: 'Poppins', system-ui, sans-serif !important; letter-spacing: 0 !important; }
+
+
+/* share buttons: drop the legacy icon sprites (the Twitter "X" tiled on hover) — the buttons are text pills */
+html body:not(#x) #page-column .share-buttons a, html body:not(#x) .share-buttons a,
+html body:not(#x) #page-column .share-buttons a:hover, html body:not(#x) .share-buttons a:hover { background-image: none !important; }
+
+/* post section headings (h2): 32px on desktop/laptop, smaller on tablet/phone */
+@media (min-width: 1025px) { html body main .av-prose h2 { font-size: 32px !important; } }
+@media (max-width: 1024px) { html body main .av-prose h2 { font-size: clamp(19px, 3.2vw, 24px) !important; } }
+
+/* blog posts: roomier subheadings so wrapped lines and neighbouring headings never run together */
+html body main .av-prose :is(h2, h3, h4), html body main .av-prose :is(h2, h3, h4) * { line-height: 1.38 !important; }
+html body main .av-prose :is(h2, h3, h4) + :is(h2, h3, h4) { margin-top: .9em !important; }
+/* blog tables: highlighted header row; on phones, narrower padding and a swipeable table with readable columns */
+html body main .av-prose table tr:first-child > :is(td, th) { background: rgba(56,189,248,.12) !important; color: #fff !important; font-weight: 600; }
+@media (max-width: 640px) {
+  html body main .av-prose table :is(td, th) { padding: 9px 10px !important; font-size: 13px !important; line-height: 1.5 !important; min-width: 112px; vertical-align: top; }
+}
+
+/* blog post title: Inter Tight, 46px on desktop (28px on phones), full width: one line when it fits, wraps only when too long */
+html body main .av-art-hero h1, html body main .av-art-hero h1 * { font-family: 'Inter Tight', Poppins, system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: -.005em !important; line-height: 1.2 !important; }
+html body main .av-art-hero h1 { font-size: clamp(28px, 4vw, 46px) !important; color: #f4f2ee; max-width: none; width: auto; margin-inline: auto; white-space: normal; text-wrap: wrap; word-spacing: .04em; }
+/* let the post header use the whole screen width so short titles stay on one line */
+html body main .av-art-hero .av-art-wrap { width: calc(100% - 40px); max-width: none; }
+html body main .av-art-hero h1 { align-self: stretch; }
+
+/* blog post h2: plain words white; accented keywords keep their blue-to-sky gradient */
+html body:not(#x) main .av-prose h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* blog post: content starts right under the cover, level with the contents box */
+html body:not(#x) main.av-art-main { padding-top: 56px !important; }
+@media (max-width: 640px) { html body:not(#x) main.av-art-main { padding-top: 36px !important; } }
+html body:not(#x) .av-art-article > .av-prose:first-child, html body:not(#x) .av-art-article .av-prose > .prose:first-child { margin-top: 0 !important; padding-top: 0 !important; }
+html body:not(#x) .av-art-article .av-prose > .prose:first-child > :first-child { margin-top: 0 !important; }
+
+/* blog post h2: use the full column width; one line if it fits, wrap only when too long */
+html body:not(#x) main .av-prose h2 { text-wrap: wrap !important; white-space: normal !important; max-width: none !important; width: auto !important; }
+html body:not(#x) main .av-prose h2 br { display: none; }
+
+/* FAQs everywhere: an arrow that points down when closed and up when open */
+html body:not(#x) .accordion-profile { background-image: none !important; }
+html body:not(#x) .accordion-profile > h3 { position: relative; cursor: pointer; padding-right: 72px !important; background-image: none !important; }
+html body:not(#x) .accordion-profile > h3::after { content: ''; position: absolute; right: 18px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; border: 1px solid rgba(125,211,252,.35); background: rgba(56,189,248,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat; transition: transform .3s; }
+html body:not(#x) .accordion-profile.active > h3::after { transform: rotate(180deg); }
+html body:not(#x) .accordion-profile:not(.active) .accordion-profile-content { display: none !important; }
+html body:not(#x) .accordion-profile.active .accordion-profile-content { display: block !important; }
+html body:not(#x) .av-faq-i i::before { left: 11px; right: auto; top: 9px; width: 8px; height: 8px; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s, top .3s; }
+html body:not(#x) .av-faq-i i::after { display: none; }
+html body:not(#x) .av-faq-i.is-open i::before { top: 13px; transform: rotate(-135deg); }
+
+/* FAQs: tighter spacing between questions */
+html body:not(#x):not(#y) .accordion-profile { margin-block: 0 12px !important; }
+html body:not(#x):not(#y) .accordion-profile:last-child { margin-bottom: 0 !important; }
+@media (max-width: 640px) { html body:not(#x):not(#y) .accordion-profile { margin-bottom: 10px !important; } html body:not(#x):not(#y) .accordion-profile:last-child { margin-bottom: 0 !important; } }
+html body:not(#x) .av-faq { gap: 10px; }
+
+/* try-on steps: same 5px gap below "Upload or Snap" as between the two text lines */
+html body:not(#x):not(#y) .virtual-page .step-card .step-top { margin-bottom: 5px !important; }
+html body:not(#x):not(#y) .virtual-page .step-card .step-top-img { margin-top: 0 !important; padding-top: 0 !important; }
+
+/* Shopify app steps: same 5px gap between the step heading and its image */
+html body:not(#x):not(#y) main.shopify-page .inner-step-sec .step-card .step-top { margin-bottom: 5px !important; }
+
+/* navbar store links: no circle; the icon itself fills the 38px the circle used to take */
+html body:not(#x) .av-hdr-cta .av-store, html body:not(#x) .av-hdr-cta .av-store:hover { border: 0; background: none; border-radius: 0; box-shadow: none; padding: 0; }
+html body:not(#x) .av-hdr-cta .av-store:hover { transform: translateY(-1px) scale(1.08); }
+html body:not(#x) .av-hdr-cta .av-store svg { width: 38px; height: 38px; }
+/* the logos have empty space inside their 24px canvas: 45px makes the visible mark 38px tall */
+html body:not(#x) .av-hdr-cta .av-store svg { width: 45px; height: 45px; flex: none; }
+
+/* blog share buttons: platform icon inside each button, next to its name */
+html body:not(#x) .share-buttons a { gap: 7px; }
+html body:not(#x) .share-buttons a svg { width: 15px; height: 15px; flex: none; }
+
+/* desktop footer: email + phone side by side; Google Play on that same line at the right edge, social icons above it */
+@media (min-width: 1181px) {
+  /* link columns spread out to the right edge; the grid (not the animated brand column) anchors the social block */
+  html body .av-ftr .av-ftr-grid { position: relative; grid-template-columns: 380px 160px repeat(4, max-content); justify-content: space-between; column-gap: 24px; }
+  html body .av-ftr .av-ftr-grid > .av-ftr-brand { position: static; min-width: 0; transform: none !important; }
+  html body .av-ftr .av-ftr-col a:hover { padding-left: 0; position: relative; left: 4px; }
+  html body:not(#x) .av-ftr-brand .av-ftr-contact { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; width: max-content; min-height: 50px; }
+  html body:not(#x) .av-ftr-brand .av-ftr-contact a { margin: 0; white-space: nowrap; }
+  html body:not(#x) .av-ftr-grid .av-ftr-soc { position: absolute; bottom: 0; left: auto; right: 0; width: 270px; margin: 0; justify-content: flex-start; flex-wrap: wrap; gap: 14px 10px; }
+  html body .av-ftr-grid .av-ftr-soc::after { content: ''; order: 1; flex-basis: 100%; height: 0; margin-top: -14px; }
+  html body .av-ftr-grid .av-ftr-soc a.av-ftr-g { order: 2; height: 50px; margin-left: 0; } /* left edge flush with the Facebook circle */
+  html body .av-ftr-grid .av-ftr-soc a[data-magnetic] { translate: none !important; transform: none !important; }
+  html body .av-ftr-grid .av-ftr-soc a[data-magnetic]:hover { translate: 0 -2px !important; }
+}
+
+/* header logo must never be squeezed (its lettering looked like a different font on laptops); tighten the menu spacing instead */
+html body .av-hdr .av-logo { flex: none; }
+html body .av-hdr .av-logo img { width: auto; max-width: none; flex: none; }
+@media (min-width: 961px) and (max-width: 1699px) {
+  html body .av-hdr .av-hdr-pill { gap: 16px; }
+  html body .av-hdr .av-nav { gap: 2px; }
+  html body .av-hdr .av-nav-i > a { padding-inline: 9px; }
+  html body .av-hdr .av-hdr-cta { gap: 12px; }
+}
+
+/* Shopify app, laptop screens: less space between the "Trusted by…" line and the four step cards
+   (main kept an 84px header offset although the intro section already sits above it) */
+@media (min-width: 961px) and (max-width: 1920px) {
+  html body:not(#x):not(#y) main.page-content.shopify-page { padding-top: 0 !important; }
+  html body:not(#x):not(#y) section.about:has(.about-catalogue-page-lst.shopfy) { padding-bottom: 20px !important; }
+}
+
+/* desktop footer: bring the animated "ai vastra" lettering closer to the contact line */
+@media (min-width: 1181px) { html body .av-ftr .av-ftr-mark { margin-top: 30px; } }

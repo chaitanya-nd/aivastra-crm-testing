@@ -1,4 +1,4 @@
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { LatestPosts } from '../BlogCards'
 import { findMany } from '@/lib/data'
 import { Accordion, DemoButton, html, strip } from '../util'
@@ -113,7 +113,7 @@ export async function AboutPage({ doc, gc }: { doc: any; gc: any }) {
           <Accordion a={{ ...a, category_accordion_title: a.category_accordion_eyebrow, category_accordion_eyebrow: strip(a.category_accordion_title) }} />
         </section>
       </main>
-      <FooterFormBand className="about-page" title={a.form_left_title} content={strip(a.form_left_content)} formTitle={a.form_right_title} form={gc.contactForm} />
+      <CtaBand title={a.form_left_title} content={strip(a.form_left_content)} formTitle={a.form_right_title} form={gc.contactForm} />
     </>
   )
 }

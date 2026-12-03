@@ -1,4 +1,4 @@
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, THEME_URL } from '../util'
 
 const sanitizeTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -92,7 +92,7 @@ export function ShowcasePage({ doc, gc }: { doc: any; gc: any }) {
           </div>
         </div>
       </main>
-      <FooterFormBand className="showcase" title="Experience the Future of Fashion Visualization" content="Create premium fashion catalogues and immersive virtual try-on experiences that help your business grow faster." formTitle="Get In Touch" form={gc.contactForm} />
+      <CtaBand title="Experience the Future of Fashion Visualization" content="Create premium fashion catalogues and immersive virtual try-on experiences that help your business grow faster." formTitle="Get In Touch" form={gc.contactForm} />
     </>
   )
 }

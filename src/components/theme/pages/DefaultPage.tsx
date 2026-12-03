@@ -1,6 +1,6 @@
 import { bodyOf, hasBody } from '@/lib/body'
 import { RichText } from '@/components/RichText'
-import { FooterFormBand } from '../Footer'
+import { CtaBand } from '@/ui/shell'
 import { Accordion, strip, texturize } from '../util'
 
 /** page.php */
@@ -23,7 +23,7 @@ export function DefaultPage({ doc, gc }: { doc: any; gc: any }) {
           </div>
         </div>
       </main>
-      <FooterFormBand title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
+      <CtaBand title={gc.footer_top_left_title} content={strip(gc.footer_top_left_content)} formTitle={gc.footer_top_right_title} form={gc.contactForm} />
     </>
   )
 }

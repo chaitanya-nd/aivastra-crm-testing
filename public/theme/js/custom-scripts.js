@@ -215,18 +215,17 @@ jQuery(document).ready(function ($) {
     const headers = document.querySelectorAll('.accordion-profile');
     const contents = document.querySelectorAll('.accordion-profile-content');
     if (headers.length && contents.length) {
-        headers[0].classList.add('active');
-        contents[0].style.maxHeight = contents[0].scrollHeight + 'px';
         headers.forEach(header => {
-            header.addEventListener('click', function () {
-                if (this.classList.contains('active')) {
-                    return;
-                }
+            header.addEventListener('click', function (event) {
+                // clicks inside an answer (links, text selection) must not close it
+                if (event.target.closest('.accordion-profile-content')) return;
+                const wasOpen = this.classList.contains('active');
                 headers.forEach(h => h.classList.remove('active'));
                 contents.forEach(c => c.style.maxHeight = null);
+                if (wasOpen) return;
                 this.classList.add('active');
-                const content = this.nextElementSibling;
-                content.style.maxHeight = content.scrollHeight + 'px';
+                const content = this.querySelector('.accordion-profile-content');
+                if (content) content.style.maxHeight = content.scrollHeight + 'px';
             });
         });
     }
