@@ -101,7 +101,13 @@ export const extraSeoFields: Field[] = [
     name: 'customSchema',
     type: 'code',
     label: 'Custom JSON-LD',
-    admin: { language: 'html', description: 'Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).' },
+    admin: {
+      language: 'html',
+      description: 'Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).',
+      // Payload's CodeEditor reads minHeight/maxHeight from editorProps (not in Monaco's EditorProps type).
+      editorProps: { minHeight: 260, maxHeight: 640 } as Record<string, unknown>,
+      editorOptions: { wordWrap: 'on', padding: { top: 10, bottom: 10 } },
+    },
   },
   {
     name: 'ogTitle',

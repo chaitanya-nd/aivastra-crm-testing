@@ -912,3 +912,9 @@ body.aia-docked .document-fields__main { min-width: 0; }
   body.aia-docked .template-default { padding-right: 0; }
   .aia-panel, .aia-panel.wide { left: 0; width: 100%; }
 }
+
+/* Code fields (Monaco): no outlined current-line box, clean rounded border, breathing room at the top */
+.code-editor { border-radius: 10px; overflow: hidden; }
+.code-editor .monaco-editor .view-overlays .current-line,
+.code-editor .monaco-editor .margin-view-overlays .current-line-margin { border: 0 !important; }
+.code-editor .monaco-editor:focus-within .view-overlays .current-line { background: color-mix(in srgb, var(--av-a) 7%, transparent); }
