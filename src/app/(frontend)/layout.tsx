@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import Script from 'next/script'
 import { JsonLd } from '@/components/JsonLd'
 import { DesignMotion } from '@/components/theme/DesignMotion'
 import { HeadingAccents } from '@/components/theme/HeadingAccents'
@@ -16,6 +17,8 @@ import './design.css'
 import '@/ui/ui.css'
 import '@/ui/dark.css'
 import './ai-sections.css'
+
+const GA_ID = 'G-YW58J5RVT4'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
@@ -56,6 +59,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {trackingAllowed && ps?.footerScripts && <div hidden dangerouslySetInnerHTML={{ __html: ps.footerScripts }} />}
         {trackingAllowed && s.bodyScripts && <div hidden dangerouslySetInnerHTML={{ __html: s.bodyScripts }} />}
         <ThemeScripts />
+        {/* Google Analytics (gtag.js): live host only, so local and staging visits are not counted */}
+        {trackingAllowed && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )
