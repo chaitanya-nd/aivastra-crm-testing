@@ -239,6 +239,9 @@ input:focus, textarea:focus, .rs__control--is-focused { border-color: var(--av-a
 .wpe-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; } .wpe-grid li { aspect-ratio: 1; border: 2px solid var(--av-line); border-radius: 10px; overflow: hidden; cursor: pointer; display: grid; place-items: center; background: var(--av-input); font-size: 11px; color: var(--av-mute); } .wpe-grid li.on { border-color: var(--av-a); } .wpe-grid img { width: 100%; height: 100%; object-fit: cover; }
 .wpe-drop { display: grid; place-items: center; gap: 12px; border: 2px dashed var(--av-line); border-radius: 14px; padding: 60px 20px; color: var(--av-mute); }
 .wpe-url { display: grid; gap: 12px; max-width: 520px; } .wpe-url label, .wpe-modal-f label { display: grid; gap: 6px; font-weight: 600; font-size: 13px; } .wpe-url input, .wpe-modal-f input { padding: 8px 10px; }
+.wpe-linkto { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--av-line2); max-width: 720px; }
+.wpe-linkto label { display: grid; gap: 6px; font-weight: 600; font-size: 13px; flex: 1 1 320px; } .wpe-linkto input:not([type]) { padding: 8px 10px; }
+.wpe-linkto .wpe-check { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; font-weight: 500; }
 .wpe-modal-f { display: flex; justify-content: flex-end; align-items: end; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--av-line2); background: var(--av-raise); }
 
 /* WordPress list-table extras */

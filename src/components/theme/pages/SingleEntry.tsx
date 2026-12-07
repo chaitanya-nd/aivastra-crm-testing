@@ -13,11 +13,11 @@ import { LwpToc } from './SinglePost'
 import { Crumbs } from '../Crumbs'
 import { THEME_URL, excerptOf, strip, texturize } from '../util'
 import { ArtCards, ArtCover, ArtHero } from './Article'
-import { safeImg } from '@/lib/imageUrl'
+import { coverSrc } from '@/lib/imageUrl'
 
 let dateSettings: any = null
 const fmt = (d?: string) => formatDate(d, dateSettings)
-const cover = (d: any) => safeImg(d.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`
+const cover = (d: any) => coverSrc(d, 'card') || `${THEME_URL}/images/newdefault-img.jpg`
 
 /** single-guide.php */
 export async function SingleGuide({ doc, gc }: { doc: any; gc: any }) {
@@ -81,7 +81,7 @@ export async function SingleCase({ doc, gc }: { doc: any; gc: any }) {
             </div>
           ) : undefined}
         />
-        {safeImg(doc.featuredImageUrl) && <ArtCover src={safeImg(doc.featuredImageUrl)!} alt={doc.title} />}
+        {coverSrc(doc, 'hero') && <ArtCover src={coverSrc(doc, 'hero')!} alt={doc.title} />}
         <main id="page-content" className="av-art-main">
           <div className="av-art-wrap av-art-grid av-art-grid-2">
             <aside className="av-art-side"><LwpToc headings={headings} /></aside>

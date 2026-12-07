@@ -381,6 +381,9 @@ button.tab-btn.active:not(.vastra-tabs *) { background: #0b0b12 !important; colo
 .av-prose p { margin: 0 0 1.35em; font-size: inherit; line-height: inherit; color: rgba(245,245,247,.86); }
 .av-prose a { color: #60a5fa !important; -webkit-text-fill-color: #60a5fa !important; text-decoration: underline !important; text-underline-offset: 4px !important; text-decoration-color: rgba(139,215,250,.4) !important; transition: all .2s ease !important; font-weight: 500; }
 .av-prose a:hover { color: #7dd3fc !important; -webkit-text-fill-color: #7dd3fc !important; text-decoration-color: #7dd3fc !important; }
+/* Linked (CTA) images: no text underline under the picture, just a pointer and a soft hover */
+.av-prose a:has(> img) { display: inline-block; max-width: 100%; text-decoration: none !important; cursor: pointer; }
+.av-prose a:has(> img):hover img { opacity: .92; }
 .av-prose strong, .av-prose b { color: #ffffff; font-weight: 600; }
 
 /* Clean bullet lists — modern glowing violet disc */

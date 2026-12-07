@@ -1,9 +1,10 @@
 'use client'
 
-import { PreviewButton, PublishButton, SaveDraftButton, useDocumentInfo, useField } from '@payloadcms/ui'
+import { PublishButton, SaveDraftButton, useDocumentInfo, useField } from '@payloadcms/ui'
 import Link from 'next/link'
 import { useState } from 'react'
 import { Ic } from '../Ic'
+import { PreviewChanges } from './PreviewChanges'
 import { useCaps } from '../useCaps'
 
 const toLocal = (iso?: string | null) => {
@@ -50,7 +51,7 @@ export function PublishBox() {
       <div className="wpx-body">
         <div className="wpx-minor">
           <SaveDraftButton />
-          <PreviewButton />
+          <PreviewChanges />
         </div>
         <ul className="wpx-misc">
           <li><Ic n="status" className="wpx-ic" /> Status: <b>{published ? 'Published' : pending ? 'Pending Review' : 'Draft'}</b></li>

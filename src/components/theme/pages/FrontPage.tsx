@@ -1,7 +1,7 @@
 import { findMany } from '@/lib/data'
 import { CtaBand } from '@/ui/shell'
 import { Accordion, excerptOf, html, THEME_URL, words } from '../util'
-import { safeImg } from '@/lib/imageUrl'
+import { coverSrc } from '@/lib/imageUrl'
 
 const SECTIONS: [string, string, boolean][] = [
   // [acf field, section class, wrapped in .container]
@@ -48,7 +48,7 @@ export async function FrontPage({ doc, gc }: { doc: any; gc: any }) {
               return (
                 <div className="hmblg-item" key={p.id}>
                   <div className="hmblg-post-img">
-                    <a href={href}><img src={safeImg(p.featuredImageUrl) || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} /></a>
+                    <a href={href}><img src={coverSrc(p, 'card') || `${THEME_URL}/images/newdefault-img.jpg`} alt={p.title} /></a>
                   </div>
                   <div className="hmblgcnt">
                     <div className="blog-meta">
