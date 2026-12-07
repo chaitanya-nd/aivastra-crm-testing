@@ -1,4 +1,4 @@
-import { FormBlock, Accordion, DemoButton, html, strip, texturize } from '../util'
+import { FormBlock, Accordion, hasFaqLd, DemoButton, html, strip, texturize } from '../util'
 
 /** template-contact.php */
 export function ContactPage({ doc, gc }: { doc: any; gc: any }) {
@@ -71,7 +71,7 @@ export function ContactPage({ doc, gc }: { doc: any; gc: any }) {
       <div className="page-col-full">
         <section id="page-column">
           {/* the original template prints the eyebrow as <h2> and the title as <p> */}
-          <Accordion a={{ ...a, category_accordion_title: a.category_accordion_eyebrow, category_accordion_eyebrow: strip(a.category_accordion_title) }} className="document-page" />
+          <Accordion a={{ ...a, category_accordion_title: a.category_accordion_eyebrow, category_accordion_eyebrow: strip(a.category_accordion_title) }} className="document-page" microdata={!hasFaqLd(doc)} />
         </section>
       </div>
       <div className="ftr-form-sctn cntinner">

@@ -14,7 +14,7 @@ import { formatDate } from '@/lib/dates'
 import { getPath, SITE_URL } from '@/lib/urls'
 import { CtaBand } from '@/ui/shell'
 import { ArtCards, ArtCover, ArtHero } from './Article'
-import { Accordion, FormBlock, excerptOf, strip, THEME_URL, texturize } from '../util'
+import { Accordion, FormBlock, hasFaqLd, excerptOf, strip, THEME_URL, texturize } from '../util'
 import { safeImg } from '@/lib/imageUrl'
 
 let dateSettings: any = null
@@ -118,7 +118,7 @@ export async function SinglePost({ doc, gc, collection = 'posts', part = 1 }: { 
       {draft && <LivePreview />}
       <JsonLd data={articleSchema(withDefaultSchema(doc, collection, settings), path, settings, collection === 'posts' ? 'BlogPosting' : 'Article')} />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: backLabel, path: backHref }, ...(cat && collection === 'posts' ? [{ name: cat.name, path: getPath('categories', cat) }] : []), { name: doc.title, path }])} />
-      {faq.length > 0 && !locked && <JsonLd data={faqSchema(faq)} />}
+      {faq.length > 0 && !locked && !hasFaqLd(doc) && <JsonLd data={faqSchema(faq)} />}
       <CustomSchema html={doc.meta?.customSchema} />
 
       <div className="av-art av-art-post">
@@ -209,7 +209,7 @@ export async function SinglePost({ doc, gc, collection = 'posts', part = 1 }: { 
               )}
               {collection === 'posts' && !locked && <Comments doc={doc} collection={collection} />}
               {!locked && faq.length > 0 && (
-                <Accordion a={{ accordion_list: faq.map((q) => ({ accordion_question: q.question, accordion_answer: q.answer })), category_accordion_title: doc.faqTitle || 'Frequently Asked Questions' }} />
+                <Accordion a={{ accordion_list: faq.map((q) => ({ accordion_question: q.question, accordion_answer: q.answer })), category_accordion_title: doc.faqTitle || 'Frequently Asked Questions' }} microdata={false} />
               )}
             </article>
           </div>

@@ -204,7 +204,7 @@ export default buildConfig({
             tabs: [
               { label: 'General', fields: [{ type: 'ui', name: 'seoAnalysis', admin: { components: { Field: '/components/admin/seo/SeoPanel#SeoPanel' } } }, ...e('focusKeyword', 'secondaryKeywords'), ...d('title'), ...d('description')] },
               { label: 'Advanced', fields: [{ ...robots, fields: robots.fields.map((f: any) => ({ ...f, label: f.name === 'noindex' ? 'Robots Meta: No Index' : 'Robots Meta: No Follow' })) }, ...e('canonicalUrl')] },
-              { label: 'Schema', fields: e('schemaType', 'schemaData', 'customSchema') },
+              { label: 'Schema', fields: [...e('schemaType', 'schemaData'), { type: 'ui', name: 'schemaPreview', admin: { components: { Field: '/components/admin/seo/SchemaPreview#SchemaPreview' } } }, ...e('customSchema')] },
               { label: 'Social', fields: [...e('ogTitle', 'ogDescription'), ...d('image')] },
             ],
           },

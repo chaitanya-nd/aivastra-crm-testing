@@ -998,7 +998,7 @@ export interface Page {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1312,7 +1312,7 @@ export interface Post {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1480,7 +1480,7 @@ export interface Category {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1580,7 +1580,7 @@ export interface Tag {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1720,7 +1720,7 @@ export interface Guide {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1823,7 +1823,7 @@ export interface SectionCategory {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -1981,7 +1981,7 @@ export interface Case {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -2115,7 +2115,7 @@ export interface Update {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**
@@ -2255,7 +2255,7 @@ export interface Review {
       thumbnailUrl?: string | null;
     };
     /**
-     * Optional raw <script type="application/ld+json"> (kept from the old Schema plugin).
+     * Optional extra schema only. Article, breadcrumb and FAQ schema are generated automatically (see "Generated schema" above) — do not paste them here or Google will see them twice.
      */
     customSchema?: string | null;
     /**

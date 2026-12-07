@@ -37,6 +37,7 @@ import { SeoScoreCell as SeoScoreCell_afac0e94a8a5dec52ab6756abc493734 } from '.
 import { SeoPanel as SeoPanel_025a12ff4c467bad88f876937c86cab0 } from '../../../components/admin/seo/SeoPanel'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { SchemaPreview as SchemaPreview_f87be81ed7b92f43a7e2404dfac18b60 } from '../../../components/admin/seo/SchemaPreview'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { ListTop as ListTop_a2b274dfbe9c1ecda4651175f1e2fd90 } from '../../../components/admin/wp/ListTop'
 import { CategoryBox as CategoryBox_170a29da656e4e30d32219bfb6115bd6 } from '../../../components/admin/wp/CategoryBox'
@@ -116,6 +117,7 @@ export const importMap = {
   "/components/admin/seo/SeoPanel#SeoPanel": SeoPanel_025a12ff4c467bad88f876937c86cab0,
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "/components/admin/seo/SchemaPreview#SchemaPreview": SchemaPreview_f87be81ed7b92f43a7e2404dfac18b60,
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "/components/admin/wp/ListTop#ListTop": ListTop_a2b274dfbe9c1ecda4651175f1e2fd90,
   "/components/admin/wp/CategoryBox#CategoryBox": CategoryBox_170a29da656e4e30d32219bfb6115bd6,

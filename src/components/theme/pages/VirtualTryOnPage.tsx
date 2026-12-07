@@ -1,5 +1,5 @@
 import { CtaBand } from '@/ui/shell'
-import { html, strip } from '../util'
+import { Accordion, hasFaqLd, html, strip } from '../util'
 import { CardStack } from '@/ui/client/Interactive'
 
 const Btn = ({ href, children, cls = 'cmn-btn' }: { href?: string; children?: string; cls?: string }) => (
@@ -139,16 +139,7 @@ export function VirtualTryOnPage({ doc, gc }: { doc: any; gc: any }) {
             <div className="inr-faqs-sec">
               <div className="container">
                 <h2>{strip(a.category_accordion_eyebrow)}</h2>
-                <div className="accordion-lst" itemScope itemType="https://schema.org/FAQPage">
-                  {(a.accordion_list as any[]).map((q, i) => (
-                    <div className="accordion-profile" key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-                      <h3 itemProp="name"><a href="javascript:void(0);">{strip(q.accordion_question)}</a></h3>
-                      <div className="accordion-profile-content" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                        <div itemProp="text" dangerouslySetInnerHTML={html(q.accordion_answer)} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Accordion a={a} wrap={false} microdata={!hasFaqLd(doc)} />
               </div>
             </div>
           )}

@@ -1,5 +1,5 @@
 import { CtaBand } from '@/ui/shell'
-import { Accordion, THEME_URL } from '../util'
+import { Accordion, hasFaqLd, THEME_URL } from '../util'
 
 const sanitizeTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
@@ -87,7 +87,7 @@ export function ShowcasePage({ doc, gc }: { doc: any; gc: any }) {
                   </div>
                 </div>
               ))}
-              <Accordion a={{ ...a, category_accordion_title: 'Any Questions? We Have Answers. ', category_accordion_eyebrow: 'Everything you need to know before you start your first AI catalogue photoshoot.' }} />
+              <Accordion a={{ ...a, category_accordion_title: 'Any Questions? We Have Answers. ', category_accordion_eyebrow: 'Everything you need to know before you start your first AI catalogue photoshoot.' }} microdata={!hasFaqLd(doc)} />
             </section>
           </div>
         </div>

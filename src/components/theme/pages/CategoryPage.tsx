@@ -1,5 +1,5 @@
 import { CtaBand } from '@/ui/shell'
-import { Accordion, DemoButton, FormBlock, html, strip, texturize } from '../util'
+import { Accordion, hasFaqLd, DemoButton, FormBlock, html, strip, texturize } from '../util'
 
 const Sub = ({ children }: { children?: string | null }) => (children ? <h6 className="cmn-sub-title">{strip(children)}</h6> : null)
 const Title = ({ children }: { children?: string | null }) => (children ? <h2 className="text-heading cmn-title">{strip(children)}</h2> : null)
@@ -202,7 +202,7 @@ export function CategoryPage({ doc, gc }: { doc: any; gc: any }) {
           </section>
         </div>
         <section id="page-column" className="full-width">
-          <Accordion a={{ ...a, category_accordion_eyebrow: undefined }} />
+          <Accordion a={{ ...a, category_accordion_eyebrow: undefined }} microdata={!hasFaqLd(doc)} />
         </section>
       </main>
       <CtaBand title={a.category_form_title} content={a.category_form_content} formTitle="Get In Touch" form={gc.contactForm} />

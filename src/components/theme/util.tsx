@@ -37,17 +37,21 @@ const beforeMore = (doc: any): string | null => {
 }
 export const excerptOf = (doc: any, n = 10) => (doc.excerpt ? words(doc.excerpt, n) : beforeMore(doc) ?? words(bodyText(doc), n))
 
-/** ACF "accordion_list" repeater → the theme's FAQ accordion (markup incl. FAQPage microdata). */
-export function Accordion({ a, className = '', wrap = true }: { a: any; className?: string; wrap?: boolean }): ReactNode {
+/** True when the doc's Custom JSON-LD already declares an FAQPage (so the accordion must not repeat it as microdata). */
+export const hasFaqLd = (doc: any) => /"FAQPage"/.test(doc?.meta?.customSchema || '')
+
+/** ACF "accordion_list" repeater → the theme's FAQ accordion. `microdata` adds FAQPage microdata; turn it off where JSON-LD already declares the FAQ. */
+export function Accordion({ a, className = '', wrap = true, microdata = true }: { a: any; className?: string; wrap?: boolean; microdata?: boolean }): ReactNode {
   const list = (a?.accordion_list ?? []) as { accordion_question?: string; accordion_answer?: string }[]
   if (!list.length) return null
+  const md = (type?: string, prop?: string) => (microdata ? { itemScope: !!type || undefined, itemType: type && `https://schema.org/${type}`, itemProp: prop } : {})
   const inner = (
-    <div className="accordion-lst" itemScope itemType="https://schema.org/FAQPage">
+    <div className="accordion-lst" {...md('FAQPage')}>
       {list.map((q, i) => (
-        <div className="accordion-profile" key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-          <h3 itemProp="name"><a href="javascript:void(0);">{strip(q.accordion_question)}</a></h3>
-          <div className="accordion-profile-content" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-            <div itemProp="text" dangerouslySetInnerHTML={html(q.accordion_answer)} />
+        <div className="accordion-profile" key={i} {...md('Question', 'mainEntity')}>
+          <h3 {...md(undefined, 'name')}><a href="javascript:void(0);">{strip(q.accordion_question)}</a></h3>
+          <div className="accordion-profile-content" {...md('Answer', 'acceptedAnswer')}>
+            <div {...md(undefined, 'text')} dangerouslySetInnerHTML={html(q.accordion_answer)} />
           </div>
         </div>
       ))}
