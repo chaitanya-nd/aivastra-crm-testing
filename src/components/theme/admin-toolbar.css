@@ -1,0 +1,41 @@
+/* Front-end admin toolbar. Every rule is scoped to #av-toolbar or html.has-av-toolbar, so visitors are unaffected. */
+html.has-av-toolbar { --avtb-h: 38px; margin-top: var(--avtb-h); }
+html.has-av-toolbar .av-hdr { top: var(--avtb-h); }
+html.has-av-toolbar .av-progress, html.has-av-toolbar .ds-progress { top: var(--avtb-h); }
+html.has-av-toolbar .site-header { top: calc(var(--avtb-h) + 14px) !important; }
+
+/* "Studio bar": light, so it stands apart from the dark site. Above the site header (200), below the demo pop-up (500) */
+#av-toolbar { position: fixed; inset: 0 0 auto; z-index: 480; height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; background: #f4f5fa; border-bottom: 1px solid #d9dcea; font: 500 13px/1 'Inter Tight', system-ui, sans-serif; white-space: nowrap; }
+#av-toolbar * { box-sizing: border-box; }
+#av-toolbar .avtb-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#av-toolbar .avtb-item { position: relative; }
+#av-toolbar a, #av-toolbar button { display: flex; align-items: center; gap: 7px; height: 28px; margin: 0; padding: 0 12px; border: 1px solid transparent; border-radius: 99px; background: none; box-shadow: none; color: #1b1f36; -webkit-text-fill-color: currentColor; font: inherit; letter-spacing: normal; text-transform: none; text-decoration: none; cursor: pointer; }
+#av-toolbar svg { flex: none; }
+#av-toolbar .avtb-item > a, #av-toolbar .avtb-item > button { background: #fff; border-color: #d9dcea; }
+#av-toolbar .avtb-item:hover > a, #av-toolbar .avtb-item:hover > button, #av-toolbar a:focus-visible, #av-toolbar button:focus-visible { background: #e7ebff; border-color: #aab6f5; color: #1d3fb8; }
+#av-toolbar .avtb-item > a.avtb-brand { padding: 0 10px 0 5px; font-weight: 700; }
+#av-toolbar .avtb-brand img { display: block; width: 20px; height: 20px; margin: 0; }
+#av-toolbar .avtb-item > a.avtb-edit { background: #2453d6; border-color: transparent; color: #fff; }
+#av-toolbar .avtb-item:hover > a.avtb-edit { background: #1d43ad; }
+#av-toolbar .avtb-item > a.avtb-round { width: 28px; padding: 0; justify-content: center; }
+#av-toolbar .avtb-round b { position: absolute; top: -3px; right: -4px; min-width: 16px; padding: 0 4px; border-radius: 99px; background: #e8478f; color: #fff; font: 700 10px/16px system-ui, sans-serif; text-align: center; }
+#av-toolbar .avtb-item > button.avtb-user { width: 28px; padding: 0; justify-content: center; border: 0; background: #5b3fd1; }
+#av-toolbar .avtb-user i { font-style: normal; font-weight: 700; font-size: 12px; color: #fff; }
+/* The ::before bridges the gap between button and menu so hover is not lost */
+#av-toolbar .avtb-menu { position: absolute; top: calc(100% + 10px); left: 0; min-width: 190px; padding: 6px; border: 1px solid #d9dcea; border-radius: 14px; background: #fff; box-shadow: 0 18px 40px -10px rgba(10,14,40,.45); display: none; }
+#av-toolbar .avtb-menu::before { content: ''; position: absolute; inset: -12px 0 auto; height: 12px; }
+#av-toolbar .avtb-menu.avtb-right { left: auto; right: 0; }
+#av-toolbar .avtb-menu a, #av-toolbar .avtb-menu button { width: 100%; height: 36px; padding: 0 12px; border-radius: 10px; }
+#av-toolbar .avtb-menu a:hover, #av-toolbar .avtb-menu button:hover { background: #eef1ff; color: #1d3fb8; }
+#av-toolbar .avtb-menu p { margin: 0 0 4px; padding: 8px 12px 10px; border-bottom: 1px solid #e6e8f2; color: #1b1f36; -webkit-text-fill-color: currentColor; line-height: 1.5; }
+#av-toolbar .avtb-menu strong, #av-toolbar .avtb-menu small { display: block; }
+#av-toolbar .avtb-menu small { color: #636a88; font-size: 11px; }
+#av-toolbar .avtb-item:hover > .avtb-menu, #av-toolbar .avtb-item:focus-within > .avtb-menu { display: block; }
+
+@media (max-width: 600px) {
+  #av-toolbar { padding: 0 8px; }
+  #av-toolbar .avtb-side { gap: 5px; }
+  #av-toolbar .avtb-text { display: none; }
+  #av-toolbar .avtb-item > a.avtb-edit, #av-toolbar .avtb-item > button:not(.avtb-user) { width: 28px; padding: 0; justify-content: center; }
+}
+@media print { #av-toolbar { display: none; } html.has-av-toolbar { margin-top: 0; } }

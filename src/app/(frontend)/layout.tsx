@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Script from 'next/script'
 import { JsonLd } from '@/components/JsonLd'
+import { AdminToolbar } from '@/components/theme/AdminToolbar'
 import { DesignMotion } from '@/components/theme/DesignMotion'
 import { HeadingAccents } from '@/components/theme/HeadingAccents'
 import { Motion } from '@/ui/client/Motion'
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {s.facebookUrl && <meta property="article:publisher" content={s.facebookUrl} />}
       </head>
       <body suppressHydrationWarning>
+        <AdminToolbar />
         <DesignMotion />
         <HeadingAccents />
         <Motion />

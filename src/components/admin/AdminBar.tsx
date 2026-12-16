@@ -2,6 +2,7 @@ import type { ServerProps } from 'payload'
 import { STROKE } from './nav-icons'
 import { crawlersBlocked } from '@/lib/env'
 import { ThemeToggle } from './ThemeToggle'
+import { StaffMarker } from './StaffMarker'
 
 /** Top bar: quick-create menu, site link, theme switch and account menu. */
 export async function AdminBar({ user, payload }: ServerProps) {
@@ -14,6 +15,7 @@ export async function AdminBar({ user, payload }: ServerProps) {
   const Icon = ({ n }: { n: string }) => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={STROKE[n]} /></svg>
   return (
     <div className="wpbar">
+      <StaffMarker />
       <div className="wpbar-l">
         <div className="wpbar-i wpbar-new" tabIndex={0}>
           <span className="wpbar-cta"><Icon n="plus" /> New</span>
