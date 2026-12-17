@@ -1,0 +1,60 @@
+name: Repo stats
+on:
+  schedule:
+    - cron: "17 2 * * *"   # daily; GitHub keeps only 14 days of traffic
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update repo-stats.json
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}   # PAT with repo scope (traffic API needs push access)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys, datetime, os
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          out = "repo-stats.json"
+
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}" + (f"/{path}" if path else "")]))
+
+          old = json.load(open(out)) if os.path.exists(out) else {}
+          def merge(key, new):
+              days = {}
+              days.update(old.get("daily", {}).get(key, {}))
+              for d in new:
+                  days[d["timestamp"][:10]] = {"count": d["count"], "uniques": d["uniques"]}
+              return dict(sorted(days.items()))
+
+          views, clones = api("traffic/views"), api("traffic/clones")
+          meta = api("")
+          daily = {"views": merge("views", views["views"]), "clones": merge("clones", clones["clones"])}
+          tot = lambda k: sum(v["count"] for v in daily[k].values())
+          result = {
+              "repo": repo,
+              "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+              "summary": {
+                  "stars": meta["stargazers_count"], "forks": meta["forks_count"],
+                  "watchers": meta["subscribers_count"], "open_issues": meta["open_issues_count"],
+                  "total_views": tot("views"), "total_clones": tot("clones"),
+                  "last_14_days": {"views": views["count"], "unique_visitors": views["uniques"],
+                                   "clones": clones["count"], "unique_cloners": clones["uniques"]},
+              },
+              "referrers": api("traffic/popular/referrers"),
+              "popular_paths": api("traffic/popular/paths"),
+              "daily": daily,
+          }
+          json.dump(result, open(out, "w"), indent=2)
+          print(json.dumps(result["summary"], indent=2))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "repo-stats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add repo-stats.json
+          git diff --cached --quiet || (git commit -m "Update repo stats" && git push)
